@@ -11,202 +11,252 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-      background: #e7e5e4;
+      background: #e5e2dc;
       color: #1c1917;
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: center;
       padding: 20px 12px;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
 
-    /* LEMBAR A4 1 HALAMAN PRESISI */
+    /* LEMBAR POSTER A4 1 HALAMAN */
     .a4-page {
       width: 210mm;
-      min-height: 297mm;
+      height: 297mm;
       background: #ffffff;
       box-shadow: 0 20px 50px rgba(28, 25, 23, 0.22);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
     }
 
-    /* HEADER JUDUL */
+    /* HEADER EDITORIAL */
     .hero {
-      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 62%, #40916c 100%);
+      background: #1b4332;
       color: #ffffff;
-      padding: 12px 20px 11px;
-      border-bottom: 4px solid #d97706;
+      padding: 15px 22px 13px;
+      border-bottom: 5px solid #d97706;
     }
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 8.5px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
       color: #fde68a;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .hero h1 {
-      font-size: 16px;
+      font-size: 16.5px;
       line-height: 1.26;
       font-weight: 800;
-      letter-spacing: -0.2px;
-      margin-bottom: 7px;
+      letter-spacing: -0.25px;
+      margin-bottom: 8px;
     }
     .hero-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(28, 25, 23, 0.28);
-      border: 1px solid rgba(253, 230, 138, 0.35);
-      border-radius: 8px;
-      padding: 6px 11px;
       font-size: 10px;
+      color: #ecfdf5;
+      padding-top: 7px;
+      border-top: 1px solid rgba(253, 230, 138, 0.28);
     }
-    .hero-meta strong { color: #fef3c7; }
+    .hero-meta strong { color: #fde68a; }
 
-    /* BODY GRID DENGAN RUANG NAPAS SEIMBANG */
-    .content {
-      padding: 10px 18px 10px;
+    /* POSTER 2-KOLOM ASIMETRIS (KIRI: NARASI & KESIMPULAN, KANAN: DESAIN & HASIL) */
+    .poster-body {
       flex: 1;
+      display: grid;
+      grid-template-columns: 36.5% 63.5%;
+      min-height: 0;
+    }
+
+    /* KOLOM KIRI: SIDEBAR KREM HANGAT */
+    .sidebar {
+      background: #faf6ee;
+      border-right: 1.5px solid #e7e0d3;
+      padding: 15px 15px 14px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 13px;
     }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .card {
-      border: 1.5px solid #e7e5e4;
-      border-radius: 10px;
-      padding: 8px 12px;
-      background: #ffffff;
-    }
-    .card-accent-crimson { border-left: 4px solid #b91c1c; background: #fffafa; }
-    .card-accent-amber { border-left: 4px solid #b45309; background: #fffdf5; }
-    .card-accent-forest { border-left: 4px solid #2d6a4f; }
-    .card-accent-olive { border-left: 4px solid #15803d; background: #f2fbf5; }
-
-    .sec-title {
+    .sb-block {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sb-divider {
+      height: 1px;
+      background: #e2d9c8;
+    }
+    .sec-kicker {
+      font-size: 8.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.45px;
-      color: #1c1917;
-      margin-bottom: 5px;
+      letter-spacing: 0.9px;
+      color: #b45309;
     }
-    .badge-num {
-      background: #1b4332;
-      color: #fef3c7;
-      font-size: 9.5px;
+    .sec-head {
+      font-size: 12.2px;
       font-weight: 800;
-      padding: 1.5px 6.5px;
-      border-radius: 5px;
+      color: #1c1917;
+      letter-spacing: -0.2px;
+      margin-bottom: 2px;
     }
-    .card p, .card li {
-      font-size: 9.8px;
-      line-height: 1.38;
+    .sb-list {
+      padding-left: 14px;
+      font-size: 9.7px;
+      line-height: 1.44;
       color: #292524;
     }
-    .card ul { padding-left: 15px; }
-    .card li { margin-bottom: 2.5px; }
+    .sb-list li { margin-bottom: 5px; }
 
-    /* ALUR DESAIN */
-    .flow-grid {
+    /* BLOK KESIMPULAN DI KOLOM KIRI */
+    .conclusion-box {
+      background: #1b4332;
+      color: #f5f5f4;
+      border-radius: 10px;
+      padding: 11px 12px;
+      border-left: 4px solid #d97706;
+    }
+    .conclusion-box .sec-kicker { color: #fde68a; }
+    .conclusion-box .sec-head { color: #ffffff; margin-bottom: 4px; }
+    .conclusion-box p {
+      font-size: 9.5px;
+      line-height: 1.44;
+      color: #ecfdf5;
+    }
+
+    /* LINK APP & REPO DI BAWAH SIDEBAR */
+    .access-box {
+      margin-top: auto;
+      background: #ffffff;
+      border: 1.5px solid #d6cbb8;
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .acc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+    .acc-label {
+      font-size: 8.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #78716c;
+    }
+    .acc-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.3px;
+      font-weight: 700;
+      color: #1b4332;
+      text-decoration: none;
+      word-break: break-all;
+      line-height: 1.3;
+    }
+    .acc-url.repo { color: #9a3412; }
+
+    /* KOLOM KANAN: AREA VISUAL DESAIN & HASIL */
+    .main-stage {
+      background: #ffffff;
+      padding: 15px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* PIPELINE 4 LANGKAH */
+    .pipeline {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 7px;
+      gap: 6px;
+      margin-top: 2px;
     }
-    .flow-step {
-      background: #faf7f2;
-      border: 1px solid #d6d3d1;
-      border-radius: 7px;
-      padding: 5px 6px;
+    .pipe-step {
+      background: #faf6ee;
+      border-top: 3px solid #2d6a4f;
+      border-radius: 6px;
+      padding: 6px 6px;
       text-align: center;
     }
-    .flow-step .st-head {
-      font-size: 9.2px;
+    .pipe-step .p-title {
+      font-size: 8.8px;
       font-weight: 800;
-      color: #9a3412;
+      color: #1b4332;
       text-transform: uppercase;
     }
-    .flow-step .st-desc {
-      font-size: 8.8px;
-      color: #292524;
+    .pipe-step .p-desc {
+      font-size: 8.4px;
+      color: #44403c;
       margin-top: 2px;
       line-height: 1.28;
     }
 
-    /* 4 SVG CHARTS GRID */
-    .mf-grid {
+    /* GRAFIK 2x2 LEBIH BESAR & JELAS */
+    .charts-2x2 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
     }
-    .mf-box {
+    .chart-card {
       border: 1px solid #e7e5e4;
-      border-radius: 7px;
-      padding: 4px 5px;
+      border-radius: 8px;
+      padding: 6px 8px 5px;
       background: #fafaf9;
-      text-align: center;
     }
-    .mf-title {
-      font-size: 8.8px;
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .chart-title {
+      font-size: 9px;
       font-weight: 800;
       color: #1c1917;
-      margin-bottom: 2px;
     }
-    .mf-sub {
-      font-size: 8px;
-      color: #57534e;
+    .chart-range {
       font-family: 'JetBrains Mono', monospace;
+      font-size: 7.8px;
+      color: #78716c;
     }
 
-    /* HASIL & ANALISA */
-    .result-grid {
-      display: grid;
-      grid-template-columns: 1.38fr 0.62fr;
-      gap: 9px;
-      margin-top: 3px;
-    }
+    /* TABEL HASIL */
     table.res-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 9px;
+      font-size: 9.1px;
+      margin-top: 3px;
     }
     table.res-table th {
       background: #1c1917;
-      color: #fef3c7;
-      padding: 4.5px 5px;
+      color: #fde68a;
+      padding: 5px 6px;
       text-align: left;
       font-weight: 700;
       white-space: nowrap;
     }
     table.res-table td {
-      padding: 4px 5px;
+      padding: 4.5px 6px;
       border-bottom: 1px solid #e7e5e4;
       color: #1c1917;
     }
-    table.res-table td:nth-child(n+2) {
-      white-space: nowrap;
-    }
+    table.res-table td:nth-child(n+2) { white-space: nowrap; }
     table.res-table tr:nth-child(even) td { background: #fafaf9; }
     .pill {
       display: inline-block;
       padding: 1.5px 6px;
       border-radius: 4px;
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 700;
     }
     .pill-in { background: #fef3c7; color: #92400e; }
@@ -215,80 +265,44 @@
     .score-mid { color: #b45309; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
     .score-lo { color: #b91c1c; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
 
-    .verify-box {
+    /* KOTAK VERIFIKASI & ANALISA */
+    .verify-strip {
       background: #1c1917;
       color: #f5f5f4;
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 8.9px;
-      line-height: 1.36;
-      border-top: 3px solid #d97706;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 8.8px;
+      border-left: 4px solid #d97706;
     }
-    .verify-box .v-head {
-      color: #fbbf24;
+    .verify-strip strong { color: #fde68a; }
+    .verify-score {
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 9.2px;
-      text-transform: uppercase;
-      margin-bottom: 3px;
+      color: #86efac;
+      white-space: nowrap;
+      font-size: 9.5px;
+    }
+    .analysis-box {
+      background: #faf6ee;
+      border-left: 3.5px solid #b45309;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 9.4px;
+      line-height: 1.42;
+      color: #292524;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
-
-    .analysis-note {
-      margin-top: 6px;
-      padding: 6px 9px;
-      background: #faf7f2;
-      border: 1px solid #e7e5e4;
-      border-radius: 7px;
-      font-size: 9.4px;
-      line-height: 1.38;
-      color: #1c1917;
-    }
-
-    /* KARTU LINK APP & REPO DI BAWAH KESIMPULAN */
-    .links-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .link-card {
-      background: #faf7f2;
-      border: 1.5px solid #d6d3d1;
-      border-left: 4px solid #b45309;
-      border-radius: 8px;
-      padding: 6px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .link-card.app-card {
-      border-left-color: #15803d;
-      background: #f2fbf5;
-    }
-    .link-label {
-      font-size: 8.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #57534e;
-    }
-    .link-url {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 8.5px;
-      font-weight: 700;
-      color: #1b4332;
-      text-decoration: none;
-      word-break: break-all;
-    }
-    .link-card:not(.app-card) .link-url {
-      color: #9a3412;
-    }
 
     /* FOOTER */
     .footer {
       background: #1c1917;
       color: #d6d3d1;
-      padding: 8px 20px;
-      font-size: 9.2px;
+      padding: 7px 20px;
+      font-size: 8.6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -305,7 +319,7 @@
 <body>
 
   <article class="a4-page">
-    <!-- BAGIAN 0: JUDUL & IDENTITAS -->
+    <!-- HEADER JUDUL -->
     <header class="hero">
       <div class="hero-top">
         <span>Project Pengganti UAS &bull; Artificial Intelligence (Kelas A)</span>
@@ -319,254 +333,258 @@
           <strong>Kelompok 8:</strong> Mutiara Putri Faradilla (240605110113) &amp; Vanya Nyssa Maulida (240605110104)
         </div>
         <div>
-          <strong>Dosen:</strong> Hani Nurhayati, M.T.
+          <strong>Dosen Pengampu:</strong> Hani Nurhayati, M.T.
         </div>
       </div>
     </header>
 
-    <div class="content">
-      <!-- BARIS 1: MASALAH & TUJUAN -->
-      <div class="row-2">
-        <section class="card card-accent-crimson">
-          <div class="sec-title">
-            <span class="badge-num">1</span> MASALAH PENELITIAN
-          </div>
-          <ul>
-            <li><strong>Fluktuasi Cuaca Pegunungan:</strong> Curah hujan Kota Batu cepat berubah, menurunkan kenyamanan wisata ruang terbuka (<em>outdoor</em>), sedangkan wisata <em>indoor</em> tetap kondusif.</li>
-            <li><strong>Kriteria Samar (<em>Fuzzy</em>):</strong> Penilaian beban biaya tiket+parkir terhadap anggaran serta jarak tempuh bersifat samar (tidak sekadar ya atau tidak).</li>
-            <li><strong>Pemilihan Manual:</strong> Belum adanya penentuan skor prioritas terukur yang memadukan adaptasi cuaca, biaya, dan jarak secara serentak.</li>
+    <!-- BODY POSTER 2 KOLOM -->
+    <div class="poster-body">
+
+      <!-- KOLOM KIRI: MASALAH, TUJUAN, KESIMPULAN, LINK -->
+      <aside class="sidebar">
+        <section class="sb-block">
+          <span class="sec-kicker">01 &bull; Latar Belakang</span>
+          <h2 class="sec-head">Masalah Penelitian</h2>
+          <ul class="sb-list">
+            <li><strong>Fluktuasi Cuaca Pegunungan:</strong> Curah hujan Kota Batu cepat berubah sehingga mengganggu wisata ruang terbuka (<em>outdoor</em>), sedangkan wisata <em>indoor</em> tetap aman dikunjungi.</li>
+            <li><strong>Kriteria Samar (<em>Fuzzy</em>):</strong> Penilaian beban harga tiket+parkir terhadap <em>budget</em> serta jarak tempuh bersifat relatif (tidak sekadar ya/tidak).</li>
+            <li><strong>Pemilihan Manual:</strong> Belum ada pembobotan skor kelayakan terukur yang memadukan adaptasi cuaca, biaya, dan jarak secara serentak.</li>
           </ul>
         </section>
 
-        <section class="card card-accent-amber">
-          <div class="sec-title">
-            <span class="badge-num">2</span> TUJUAN PENGEMBANGAN
-          </div>
-          <ul>
-            <li><strong>Implementasi Fuzzy Tsukamoto:</strong> Membangun mesin inferensi dengan 3 variabel input, 27 aturan pakar (<em>IF-THEN</em>), dan output monoton untuk skor tegas 0–100.</li>
-            <li><strong>Rekomendasi Adaptif 12 Destinasi:</strong> Merangking wisata <em>indoor</em> &amp; <em>outdoor</em> Kota Batu secara <em>real-time</em> sesuai hujan, <em>budget</em>, kendaraan, dan titik awal.</li>
-            <li><strong>Transparansi Penalaran:</strong> Menyediakan web interaktif dengan peta lokasi, grafik keanggotaan (&mu;), serta rincian rumus defuzzifikasi.</li>
+        <div class="sb-divider"></div>
+
+        <section class="sb-block">
+          <span class="sec-kicker">02 &bull; Target Sistem</span>
+          <h2 class="sec-head">Tujuan Pengembangan</h2>
+          <ul class="sb-list">
+            <li><strong>Pemodelan Fuzzy Tsukamoto:</strong> Merancang 3 variabel input, 27 aturan pakar (<em>IF-THEN</em>), dan output monoton untuk menghasilkan skor tegas 0–100.</li>
+            <li><strong>Rekomendasi Adaptif 12 Wisata:</strong> Merangking destinasi <em>indoor</em> &amp; <em>outdoor</em> Kota Batu secara <em>real-time</em> sesuai hujan, anggaran, kendaraan, dan titik awal.</li>
+            <li><strong>Penalaran Transparan:</strong> Menyediakan web interaktif dengan peta lokasi, grafik keanggotaan (&mu;), serta rincian rumus defuzzifikasi.</li>
           </ul>
         </section>
-      </div>
 
-      <!-- BARIS 2: DESAIN SISTEM & FUNGSI KEANGGOTAAN -->
-      <section class="card card-accent-forest">
-        <div class="sec-title">
-          <span class="badge-num">3</span> DESAIN SISTEM &amp; PEMODELAN LOGIKA FUZZY TSUKAMOTO
-        </div>
+        <section class="conclusion-box">
+          <span class="sec-kicker">05 &bull; Penutup</span>
+          <h2 class="sec-head">Kesimpulan</h2>
+          <p>
+            Aplikasi berbasis <strong>Fuzzy Tsukamoto</strong> berhasil menyelesaikan ketidakpastian pemilihan wisata Kota Batu secara objektif dan <em>real-time</em>. Melalui 3 input, 27 aturan <em>IF-THEN</em>, dan defuzzifikasi rata-rata terbobot pada 12 destinasi, sistem otomatis mengalihkan prioritas dari <em>outdoor</em> ke <em>indoor</em> saat hujan deras serta mencapai akurasi matematis <strong>100% (error 0,00)</strong> terhadap hitung manual.
+          </p>
+        </section>
 
-        <div class="flow-grid">
-          <div class="flow-step">
-            <div class="st-head">1. Input Tegas (Crisp)</div>
-            <div class="st-desc"><strong>X<sub>1</sub></strong> Hujan Efektif (mm)<br><em>Indoor: 0,25&times;hujan</em> &bull; <strong>X<sub>2</sub></strong> Biaya (%) &bull; <strong>X<sub>3</sub></strong> Jarak (km)</div>
+        <div class="access-box">
+          <div class="acc-item">
+            <span class="acc-label">Akses Aplikasi Web Online (Live Demo)</span>
+            <a class="acc-url" href="https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html" target="_blank">
+              https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html
+            </a>
           </div>
-          <div class="flow-step">
-            <div class="st-head">2. Fuzzifikasi (&mu;)</div>
-            <div class="st-desc">Pemetaan kurva bahu &amp; segitiga:<br>Cuaca (3), Biaya (3), Jarak (3) pada [0, 1]</div>
-          </div>
-          <div class="flow-step">
-            <div class="st-head">3. Inferensi 27 Rule</div>
-            <div class="st-desc">Operator AND = <strong>MIN</strong>:<br><span class="mono">&alpha;<sub>i</sub> = min(&mu;<sub>X1</sub>, &mu;<sub>X2</sub>, &mu;<sub>X3</sub>)</span><br>Invers monoton <span class="mono">z<sub>i</sub></span></div>
-          </div>
-          <div class="flow-step">
-            <div class="st-head">4. Defuzzifikasi</div>
-            <div class="st-desc">Rata-Rata Terbobot:<br><span class="mono"><strong>Z = &Sigma;(&alpha;<sub>i</sub>&middot;z<sub>i</sub>) / &Sigma;&alpha;<sub>i</sub></strong></span><br>Ranking 12 Wisata Batu</div>
+          <div class="sb-divider"></div>
+          <div class="acc-item">
+            <span class="acc-label">Repositori Source Code (GitHub)</span>
+            <a class="acc-url repo" href="https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu" target="_blank">
+              https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu
+            </a>
           </div>
         </div>
+      </aside>
 
-        <!-- 4 Grafik Vektor Fungsi Keanggotaan -->
-        <div class="mf-grid">
-          <div class="mf-box">
-            <div class="mf-title">X<sub>1</sub> Cuaca (0–20 mm)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="52">
-              <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
-              <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
-              <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 33,12 94,56"/>
-              <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="33,56 94,12 155,56"/>
-              <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="94,56 155,12 170,12"/>
-              <text x="20" y="9" font-size="8" fill="#15803d" font-weight="bold">Cerah</text>
-              <text x="78" y="9" font-size="8" fill="#b45309" font-weight="bold">Gerimis</text>
-              <text x="138" y="9" font-size="8" fill="#b91c1c" font-weight="bold">Lebat</text>
-              <text x="15" y="67" font-size="8" fill="#292524">0</text>
-              <text x="31" y="67" font-size="8" fill="#292524">2</text>
-              <text x="89" y="67" font-size="8" fill="#292524">10</text>
-              <text x="149" y="67" font-size="8" fill="#292524">18</text>
-            </svg>
-            <div class="mf-sub">[0, 2, 10, 18, 20]</div>
-          </div>
+      <!-- KOLOM KANAN: DESAIN METODE & HASIL ANALISA -->
+      <main class="main-stage">
+        <!-- BAGIAN 3: DESAIN -->
+        <section>
+          <span class="sec-kicker">03 &bull; Arsitektur &amp; Fungsi Keanggotaan</span>
+          <h2 class="sec-head">Desain Sistem Metode Fuzzy Tsukamoto</h2>
 
-          <div class="mf-box">
-            <div class="mf-title">X<sub>2</sub> Biaya / Budget (%)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="52">
-              <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
-              <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
-              <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 48,12 94,56"/>
-              <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="48,56 94,12 140,56"/>
-              <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="94,56 140,12 170,12"/>
-              <text x="20" y="9" font-size="8" fill="#15803d" font-weight="bold">Hemat</text>
-              <text x="79" y="9" font-size="8" fill="#b45309" font-weight="bold">Sedang</text>
-              <text x="136" y="9" font-size="8" fill="#b91c1c" font-weight="bold">Mahal</text>
-              <text x="15" y="67" font-size="8" fill="#292524">0</text>
-              <text x="43" y="67" font-size="8" fill="#292524">20</text>
-              <text x="89" y="67" font-size="8" fill="#292524">50</text>
-              <text x="135" y="67" font-size="8" fill="#292524">80</text>
-            </svg>
-            <div class="mf-sub">[0, 20, 50, 80, 100%]</div>
-          </div>
-
-          <div class="mf-box">
-            <div class="mf-title">X<sub>3</sub> Jarak (0–25 km)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="52">
-              <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
-              <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
-              <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 31,12 80,56"/>
-              <polyline fill="none" stroke="#d97706" stroke-width="2.2" points="31,56 80,12 140,56"/>
-              <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="80,56 140,12 170,12"/>
-              <text x="19" y="9" font-size="8" fill="#15803d" font-weight="bold">Dekat</text>
-              <text x="67" y="9" font-size="8" fill="#b45309" font-weight="bold">Sedang</text>
-              <text x="138" y="9" font-size="8" fill="#b91c1c" font-weight="bold">Jauh</text>
-              <text x="15" y="67" font-size="8" fill="#292524">0</text>
-              <text x="28" y="67" font-size="8" fill="#292524">2</text>
-              <text x="75" y="67" font-size="8" fill="#292524">10</text>
-              <text x="135" y="67" font-size="8" fill="#292524">20</text>
-            </svg>
-            <div class="mf-sub">[0, 2, 10, 20, 25 km]</div>
-          </div>
-
-          <div class="mf-box">
-            <div class="mf-title">Output Z (0–100)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="52">
-              <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
-              <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
-              <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="18,12 109,56 170,56"/>
-              <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,56 79,56 170,12"/>
-              <text x="20" y="9" font-size="8" fill="#b91c1c" font-weight="bold">Kurang Layak</text>
-              <text x="124" y="9" font-size="8" fill="#15803d" font-weight="bold">Layak</text>
-              <text x="15" y="67" font-size="8" fill="#292524">0</text>
-              <text x="74" y="67" font-size="8" fill="#292524">40</text>
-              <text x="104" y="67" font-size="8" fill="#292524">60</text>
-              <text x="155" y="67" font-size="8" fill="#292524">100</text>
-            </svg>
-            <div class="mf-sub">z=60-60&alpha; | z=40+60&alpha;</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- BARIS 3: HASIL DAN ANALISA -->
-      <section class="card">
-        <div class="sec-title">
-          <span class="badge-num">4</span> HASIL PENGUJIAN DAN ANALISA SKENARIO EMPIRIS
-        </div>
-
-        <div class="result-grid">
-          <div>
-            <table class="res-table">
-              <thead>
-                <tr>
-                  <th>Destinasi (Hotel Batu, Budget Rp300rb)</th>
-                  <th>Tipe</th>
-                  <th>Biaya &amp; Jarak</th>
-                  <th>Cerah (1 mm)</th>
-                  <th>Hujan (16 mm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Alun-Alun Kota Batu</strong></td>
-                  <td><span class="pill pill-out">Outdoor</span></td>
-                  <td class="mono">Rp5rb &bull; 1,2km</td>
-                  <td class="score-hi">100,00 (#1)</td>
-                  <td class="score-lo">25,00 (#12)</td>
-                </tr>
-                <tr>
-                  <td><strong>Pusat Oleh-Oleh Brawijaya</strong></td>
-                  <td><span class="pill pill-in">Indoor</span></td>
-                  <td class="mono">Rp5rb &bull; 2,5km</td>
-                  <td class="score-hi">92,97 (#2)</td>
-                  <td class="score-hi">73,75 (#1)</td>
-                </tr>
-                <tr>
-                  <td><strong>Paralayang Gunung Banyak</strong></td>
-                  <td><span class="pill pill-out">Outdoor</span></td>
-                  <td class="mono">Rp35rb &bull; 9,4km</td>
-                  <td class="score-hi">91,68 (#3)</td>
-                  <td class="score-lo">28,26 (#11)</td>
-                </tr>
-                <tr>
-                  <td><strong>Museum Angkut &amp; Pasar Apung</strong></td>
-                  <td><span class="pill pill-in">Indoor</span></td>
-                  <td class="mono">Rp110rb &bull; 2,2km</td>
-                  <td class="score-mid">69,00 (#10)</td>
-                  <td class="score-mid">64,03 (#2)</td>
-                </tr>
-                <tr>
-                  <td><strong>Jatim Park 3 (Dino Park)</strong></td>
-                  <td><span class="pill pill-in">Indoor</span></td>
-                  <td class="mono">Rp110rb &bull; 4,5km</td>
-                  <td class="score-mid">65,90 (#12)</td>
-                  <td class="score-mid">60,80 (#3)</td>
-                </tr>
-                <tr>
-                  <td><strong>Jatim Park 2 (Secret Zoo)</strong></td>
-                  <td><span class="pill pill-out">Outdoor</span></td>
-                  <td class="mono">Rp120rb &bull; 3,8km</td>
-                  <td class="score-mid">67,18 (#11)</td>
-                  <td class="score-lo">40,66 (#4)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="verify-box">
-            <div class="v-head">Verifikasi Hitung Manual vs Sistem</div>
-            <div>Kasus Uji: <span class="mono">X<sub>1</sub>=4 mm, X<sub>2</sub>=35%, X<sub>3</sub>=6 km</span></div>
-            <div>&bull; <span class="mono">&mu;<sub>Cerah</sub>=0,75; &mu;<sub>Gerimis</sub>=0,25</span></div>
-            <div>&bull; <span class="mono">&mu;<sub>Hemat</sub>=0,50; &mu;<sub>Sedang</sub>=0,50</span></div>
-            <div>&bull; <span class="mono">&mu;<sub>Dekat</sub>=0,50; &mu;<sub>Sedang</sub>=0,50</span></div>
-            <div style="margin-top:2px">&bull; Aktif <strong>8 Rule</strong> (<span class="mono">R1,R2,R4,R5,R10,R11,R13,R14</span>)</div>
-            <div class="mono">&bull; &Sigma;(&alpha;<sub>i</sub>&middot;z<sub>i</sub>) = 192,50 | &Sigma;&alpha;<sub>i</sub> = 3,00</div>
-            <div class="mono" style="color:#86efac;font-weight:700;margin-top:3px">
-              Z = 192,50 / 3,00 = 64,17 (Akurat 100%)
+          <div class="pipeline">
+            <div class="pipe-step">
+              <div class="p-title">1. Input Crisp</div>
+              <div class="p-desc"><strong>X<sub>1</sub></strong> Cuaca (<em>Indoor: 0,25&times;</em>), <strong>X<sub>2</sub></strong> Biaya (%), <strong>X<sub>3</sub></strong> Jarak (km)</div>
             </div>
-            <div style="color:#fde68a;margin-top:2px">Selisih Manual vs Program: <strong>0,00</strong> (7/7 Test OK)</div>
+            <div class="pipe-step">
+              <div class="p-title">2. Fuzzifikasi</div>
+              <div class="p-desc">Pemetaan kurva bahu &amp; segitiga ke rentang &mu; [0, 1]</div>
+            </div>
+            <div class="pipe-step">
+              <div class="p-title">3. 27 Rule MIN</div>
+              <div class="p-desc"><span class="mono">&alpha;<sub>i</sub>=min(&mu;<sub>1</sub>,&mu;<sub>2</sub>,&mu;<sub>3</sub>)</span> &amp; invers monoton <span class="mono">z<sub>i</sub></span></div>
+            </div>
+            <div class="pipe-step">
+              <div class="p-title">4. Defuzzifikasi</div>
+              <div class="p-desc"><span class="mono"><strong>Z=&Sigma;(&alpha;<sub>i</sub>z<sub>i</sub>)/&Sigma;&alpha;<sub>i</sub></strong></span><br>Ranking 12 Wisata</div>
+            </div>
           </div>
-        </div>
 
-        <div class="analysis-note">
-          <strong>Analisa Hasil:</strong> Saat cuaca cerah (1 mm/jam), wisata <em>outdoor</em> hemat &amp; dekat seperti <strong>Alun-Alun Batu (Z=100,00)</strong> dan <strong>Paralayang (Z=91,68)</strong> menempati peringkat teratas. Saat hujan deras (16 mm/jam), seluruh wisata <em>outdoor</em> turun tajam ke kategori <em>Kurang Direkomendasikan</em> (Z &lt; 50), sedangkan ketiga destinasi <strong>Indoor (Istana Brawijaya #1, Museum Angkut #2, Jatim Park 3 #3)</strong> naik otomatis ke peringkat teratas. Hal ini membuktikan 27 aturan Fuzzy Tsukamoto adaptif terhadap kondisi lingkungan.
-        </div>
-      </section>
+          <!-- 4 GRAFIK DALAM GRID 2x2 YANG LEGA -->
+          <div class="charts-2x2">
+            <div class="chart-card">
+              <div class="chart-head">
+                <span class="chart-title">X<sub>1</sub> Gangguan Cuaca (mm/jam)</span>
+                <span class="chart-range">[0, 2, 10, 18, 20]</span>
+              </div>
+              <svg viewBox="0 0 240 72" width="100%" height="62">
+                <line x1="20" y1="58" x2="228" y2="58" stroke="#78716c" stroke-width="1"/>
+                <line x1="20" y1="12" x2="20" y2="58" stroke="#78716c" stroke-width="1"/>
+                <polyline fill="none" stroke="#15803d" stroke-width="2.3" points="20,14 40,14 124,58"/>
+                <polyline fill="none" stroke="#d97706" stroke-width="2.3" points="40,58 124,14 207,58"/>
+                <polyline fill="none" stroke="#b91c1c" stroke-width="2.3" points="124,58 207,14 228,14"/>
+                <text x="23" y="10" font-size="8.5" fill="#15803d" font-weight="bold">Cerah</text>
+                <text x="108" y="10" font-size="8.5" fill="#b45309" font-weight="bold">Gerimis</text>
+                <text x="195" y="10" font-size="8.5" fill="#b91c1c" font-weight="bold">Lebat</text>
+                <text x="17" y="68" font-size="8" fill="#44403c">0</text>
+                <text x="37" y="68" font-size="8" fill="#44403c">2</text>
+                <text x="119" y="68" font-size="8" fill="#44403c">10</text>
+                <text x="201" y="68" font-size="8" fill="#44403c">18</text>
+                <text x="220" y="68" font-size="8" fill="#44403c">20</text>
+              </svg>
+            </div>
 
-      <!-- BARIS 4: KESIMPULAN -->
-      <section class="card card-accent-olive">
-        <div class="sec-title">
-          <span class="badge-num">5</span> KESIMPULAN
-        </div>
-        <p>
-          Aplikasi berbasis <strong>Metode Fuzzy Tsukamoto</strong> berhasil menyelesaikan ketidakpastian pemilihan wisata Kota Batu secara objektif dan <em>real-time</em>. Melalui 3 variabel input, 27 aturan <em>IF-THEN</em>, dan defuzzifikasi rata-rata terbobot pada 12 destinasi, sistem mampu mengalihkan prioritas rekomendasi <em>outdoor</em> ke <em>indoor</em> saat hujan deras serta mencapai akurasi perhitungan matematis <strong>100% (error 0,00)</strong> terhadap hitung manual.
-        </p>
-      </section>
+            <div class="chart-card">
+              <div class="chart-head">
+                <span class="chart-title">X<sub>2</sub> Rasio Biaya / Budget (%)</span>
+                <span class="chart-range">[0, 20, 50, 80, 100%]</span>
+              </div>
+              <svg viewBox="0 0 240 72" width="100%" height="62">
+                <line x1="20" y1="58" x2="228" y2="58" stroke="#78716c" stroke-width="1"/>
+                <line x1="20" y1="12" x2="20" y2="58" stroke="#78716c" stroke-width="1"/>
+                <polyline fill="none" stroke="#15803d" stroke-width="2.3" points="20,14 61,14 124,58"/>
+                <polyline fill="none" stroke="#d97706" stroke-width="2.3" points="61,58 124,14 186,58"/>
+                <polyline fill="none" stroke="#b91c1c" stroke-width="2.3" points="124,58 186,14 228,14"/>
+                <text x="23" y="10" font-size="8.5" fill="#15803d" font-weight="bold">Hemat</text>
+                <text x="108" y="10" font-size="8.5" fill="#b45309" font-weight="bold">Sedang</text>
+                <text x="186" y="10" font-size="8.5" fill="#b91c1c" font-weight="bold">Mahal</text>
+                <text x="17" y="68" font-size="8" fill="#44403c">0</text>
+                <text x="56" y="68" font-size="8" fill="#44403c">20</text>
+                <text x="119" y="68" font-size="8" fill="#44403c">50</text>
+                <text x="181" y="68" font-size="8" fill="#44403c">80</text>
+                <text x="216" y="68" font-size="8" fill="#44403c">100</text>
+              </svg>
+            </div>
 
-      <!-- BARIS 5: AKSES APLIKASI ONLINE & REPOSITORI GITHUB -->
-      <div class="links-row">
-        <div class="link-card app-card">
-          <span class="link-label">Akses Aplikasi Web Online (Live Demo)</span>
-          <a class="link-url" href="https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html" target="_blank">
-            https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html
-          </a>
-        </div>
-        <div class="link-card">
-          <span class="link-label">Repositori Source Code (GitHub)</span>
-          <a class="link-url" href="https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu" target="_blank">
-            https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu
-          </a>
-        </div>
-      </div>
+            <div class="chart-card">
+              <div class="chart-head">
+                <span class="chart-title">X<sub>3</sub> Jarak Tempuh (km)</span>
+                <span class="chart-range">[0, 2, 10, 20, 25 km]</span>
+              </div>
+              <svg viewBox="0 0 240 72" width="100%" height="62">
+                <line x1="20" y1="58" x2="228" y2="58" stroke="#78716c" stroke-width="1"/>
+                <line x1="20" y1="12" x2="20" y2="58" stroke="#78716c" stroke-width="1"/>
+                <polyline fill="none" stroke="#15803d" stroke-width="2.3" points="20,14 36,14 103,58"/>
+                <polyline fill="none" stroke="#d97706" stroke-width="2.3" points="36,58 103,14 186,58"/>
+                <polyline fill="none" stroke="#b91c1c" stroke-width="2.3" points="103,58 186,14 228,14"/>
+                <text x="22" y="10" font-size="8.5" fill="#15803d" font-weight="bold">Dekat</text>
+                <text x="88" y="10" font-size="8.5" fill="#b45309" font-weight="bold">Sedang</text>
+                <text x="188" y="10" font-size="8.5" fill="#b91c1c" font-weight="bold">Jauh</text>
+                <text x="17" y="68" font-size="8" fill="#44403c">0</text>
+                <text x="33" y="68" font-size="8" fill="#44403c">2</text>
+                <text x="98" y="68" font-size="8" fill="#44403c">10</text>
+                <text x="181" y="68" font-size="8" fill="#44403c">20</text>
+                <text x="218" y="68" font-size="8" fill="#44403c">25</text>
+              </svg>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-head">
+                <span class="chart-title">Output Z Monoton (0–100)</span>
+                <span class="chart-range">z=60-60&alpha; | z=40+60&alpha;</span>
+              </div>
+              <svg viewBox="0 0 240 72" width="100%" height="62">
+                <line x1="20" y1="58" x2="228" y2="58" stroke="#78716c" stroke-width="1"/>
+                <line x1="20" y1="12" x2="20" y2="58" stroke="#78716c" stroke-width="1"/>
+                <polyline fill="none" stroke="#b91c1c" stroke-width="2.4" points="20,14 144,58 228,58"/>
+                <polyline fill="none" stroke="#15803d" stroke-width="2.4" points="20,58 103,58 228,14"/>
+                <text x="23" y="10" font-size="8.5" fill="#b91c1c" font-weight="bold">Kurang Layak</text>
+                <text x="172" y="10" font-size="8.5" fill="#15803d" font-weight="bold">Layak</text>
+                <text x="17" y="68" font-size="8" fill="#44403c">0</text>
+                <text x="98" y="68" font-size="8" fill="#44403c">40</text>
+                <text x="139" y="68" font-size="8" fill="#44403c">60</text>
+                <text x="216" y="68" font-size="8" fill="#44403c">100</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAGIAN 4: HASIL DAN ANALISA -->
+        <section style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <span class="sec-kicker">04 &bull; Pengujian &amp; Evaluasi</span>
+            <h2 class="sec-head">Hasil dan Analisa Skenario Empiris</h2>
+          </div>
+
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Destinasi (Hotel Batu, Budget Rp300rb)</th>
+                <th>Tipe</th>
+                <th>Biaya &amp; Jarak</th>
+                <th>Cerah (1 mm)</th>
+                <th>Hujan (16 mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Alun-Alun Kota Batu</strong></td>
+                <td><span class="pill pill-out">Outdoor</span></td>
+                <td class="mono">Rp5rb &bull; 1,2km</td>
+                <td class="score-hi">100,00 (#1)</td>
+                <td class="score-lo">25,00 (#12)</td>
+              </tr>
+              <tr>
+                <td><strong>Pusat Oleh-Oleh Brawijaya</strong></td>
+                <td><span class="pill pill-in">Indoor</span></td>
+                <td class="mono">Rp5rb &bull; 2,5km</td>
+                <td class="score-hi">92,97 (#2)</td>
+                <td class="score-hi">73,75 (#1)</td>
+              </tr>
+              <tr>
+                <td><strong>Paralayang Gunung Banyak</strong></td>
+                <td><span class="pill pill-out">Outdoor</span></td>
+                <td class="mono">Rp35rb &bull; 9,4km</td>
+                <td class="score-hi">91,68 (#3)</td>
+                <td class="score-lo">28,26 (#11)</td>
+              </tr>
+              <tr>
+                <td><strong>Museum Angkut &amp; Pasar Apung</strong></td>
+                <td><span class="pill pill-in">Indoor</span></td>
+                <td class="mono">Rp110rb &bull; 2,2km</td>
+                <td class="score-mid">69,00 (#10)</td>
+                <td class="score-mid">64,03 (#2)</td>
+              </tr>
+              <tr>
+                <td><strong>Jatim Park 3 (Dino Park)</strong></td>
+                <td><span class="pill pill-in">Indoor</span></td>
+                <td class="mono">Rp110rb &bull; 4,5km</td>
+                <td class="score-mid">65,90 (#12)</td>
+                <td class="score-mid">60,80 (#3)</td>
+              </tr>
+              <tr>
+                <td><strong>Jatim Park 2 (Secret Zoo)</strong></td>
+                <td><span class="pill pill-out">Outdoor</span></td>
+                <td class="mono">Rp120rb &bull; 3,8km</td>
+                <td class="score-mid">67,18 (#11)</td>
+                <td class="score-lo">40,66 (#4)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="verify-strip">
+            <div>
+              <strong>Verifikasi Manual vs Sistem</strong> (<span class="mono">X<sub>1</sub>=4mm, X<sub>2</sub>=35%, X<sub>3</sub>=6km</span>): Aktif 8 Rule (<span class="mono">R1,R2,R4,R5,R10,R11,R13,R14</span>) &bull; <span class="mono">&Sigma;(&alpha;<sub>i</sub>z<sub>i</sub>)=192,50</span>, <span class="mono">&Sigma;&alpha;<sub>i</sub>=3,00</span>
+            </div>
+            <div class="verify-score">Z = 64,17 (Err: 0,00)</div>
+          </div>
+
+          <div class="analysis-box">
+            <strong>Analisa Hasil:</strong> Saat cuaca cerah (1 mm/jam), destinasi <em>outdoor</em> hemat &amp; dekat seperti <strong>Alun-Alun Batu (Z=100,00)</strong> dan <strong>Paralayang (Z=91,68)</strong> menduduki posisi teratas. Sebaliknya, saat hujan deras (16 mm/jam), seluruh wisata <em>outdoor</em> turun tajam ke kategori <em>Kurang Direkomendasikan</em> (Z &lt; 50), sementara ketiga destinasi <strong>Indoor (Istana Brawijaya #1, Museum Angkut #2, Jatim Park 3 #3)</strong> naik otomatis ke peringkat teratas. Ini membuktikan 27 aturan Fuzzy Tsukamoto adaptif dan rasional terhadap dinamika cuaca.
+          </div>
+        </section>
+      </main>
     </div>
 
+    <!-- FOOTER -->
     <footer class="footer">
-      <span><strong>Artikel Acuan:</strong> Jurnal SCRIPT AKPRIND (DOI: 10.34151/script.v11i1.4765) &bull; <strong>Sumber Data:</strong> BMKG, Google Maps/OSM, JTP Group &amp; Selecta</span>
+      <span><strong>Artikel Acuan:</strong> Jurnal SCRIPT (DOI: 10.34151/script.v11i1.4765) &amp; JITIKA (DOI: 10.32815/jitika.v12i2.260) &bull; <strong>Data:</strong> BMKG, OSM, JTP &amp; Selecta</span>
       <span>UAS AI &bull; Kelompok 8</span>
     </footer>
   </article>
