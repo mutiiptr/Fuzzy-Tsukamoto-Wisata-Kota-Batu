@@ -131,16 +131,15 @@
       color: #ecfdf5;
     }
 
-    /* LINK APP & REPO DI BAWAH SIDEBAR */
+    /* LINK APP & REPO DI KOLOM KIRI BAWAH TUJUAN */
     .access-box {
-      margin-top: auto;
       background: #ffffff;
       border: 1.5px solid #d6cbb8;
       border-radius: 9px;
-      padding: 9px 10px;
+      padding: 10px 11px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
     .acc-item {
       display: flex;
@@ -365,13 +364,7 @@
           </ul>
         </section>
 
-        <section class="conclusion-box">
-          <span class="sec-kicker">05 &bull; Penutup</span>
-          <h2 class="sec-head">Kesimpulan</h2>
-          <p>
-            Aplikasi berbasis <strong>Fuzzy Tsukamoto</strong> berhasil menyelesaikan ketidakpastian pemilihan wisata Kota Batu secara objektif dan <em>real-time</em>. Melalui 3 input, 27 aturan <em>IF-THEN</em>, dan defuzzifikasi rata-rata terbobot pada 12 destinasi, sistem otomatis mengalihkan prioritas dari <em>outdoor</em> ke <em>indoor</em> saat hujan deras serta mencapai akurasi matematis <strong>100% (error 0,00)</strong> terhadap hitung manual.
-          </p>
-        </section>
+        <div class="sb-divider"></div>
 
         <div class="access-box">
           <div class="acc-item">
@@ -578,6 +571,15 @@
           <div class="analysis-box">
             <strong>Analisa Hasil:</strong> Saat cuaca cerah (1 mm/jam), destinasi <em>outdoor</em> hemat &amp; dekat seperti <strong>Alun-Alun Batu (Z=100,00)</strong> dan <strong>Paralayang (Z=91,68)</strong> menduduki posisi teratas. Sebaliknya, saat hujan deras (16 mm/jam), seluruh wisata <em>outdoor</em> turun tajam ke kategori <em>Kurang Direkomendasikan</em> (Z &lt; 50), sementara ketiga destinasi <strong>Indoor (Istana Brawijaya #1, Museum Angkut #2, Jatim Park 3 #3)</strong> naik otomatis ke peringkat teratas. Ini membuktikan 27 aturan Fuzzy Tsukamoto adaptif dan rasional terhadap dinamika cuaca.
           </div>
+        </section>
+
+        <!-- BAGIAN 5: KESIMPULAN -->
+        <section class="conclusion-box" style="margin-top:auto;">
+          <span class="sec-kicker">05 &bull; Penutup</span>
+          <h2 class="sec-head">Kesimpulan</h2>
+          <p>
+            Aplikasi berbasis <strong>Fuzzy Tsukamoto</strong> berhasil menyelesaikan ketidakpastian pemilihan wisata Kota Batu secara objektif dan <em>real-time</em>. Melalui 3 variabel input, 27 aturan <em>IF-THEN</em>, dan defuzzifikasi rata-rata terbobot pada 12 destinasi, sistem otomatis mengalihkan prioritas dari <em>outdoor</em> ke <em>indoor</em> saat hujan deras serta mencapai akurasi matematis <strong>100% (error 0,00)</strong> terhadap hitung manual.
+          </p>
         </section>
       </main>
     </div>
