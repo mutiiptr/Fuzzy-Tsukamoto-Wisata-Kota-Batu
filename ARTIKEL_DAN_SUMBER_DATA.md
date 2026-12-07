@@ -1,8 +1,9 @@
 # 📚 ARTIKEL & REFERENSI ILMIAH ACUAN SISTEM
 **Project Pengganti UAS Artificial Intelligence (Kelas A)**  
 **Topik:** Sistem Pendukung Keputusan Rekomendasi Kelayakan Wisata Kota Batu Berdasarkan Kondisi Cuaca, Anggaran, dan Jarak Menggunakan Logika Fuzzy Tsukamoto  
-**Pengembang (Individu):**  
-**Mutiara Putri Faradilla** (NIM: 240605110113)  
+**Kelompok 8:**  
+1. **Mutiara Putri Faradilla** (NIM: 240605110113)  
+2. **Vanya Nyssa Maulida** (NIM: 240605110104)  
 **Dosen Pengampu:** Hani Nurhayati, M.T. (UIN Maulana Malik Ibrahim Malang)
 
 ---
