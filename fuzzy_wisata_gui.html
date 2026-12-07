@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batu Smart Tourism — SPK Rekomendasi Wisata Metode Fuzzy Tsukamoto</title>
+
+  <!-- Tailwind CSS & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    #map { height: 340px; width: 100%; border-radius: 0.875rem; z-index: 10; }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+    input[type="range"] {
+      accent-color: #0284c7;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- HEADER MINIMALIS & BERSIH (IDENTIK DENGAN STYLE PROYEK UTS) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 px-4 sm:px-6 py-3.5 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Sisi Kiri: Ikon & Judul Bersih -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+          <i class="fa-solid fa-map-location-dot text-lg"></i>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <h1 class="font-extrabold text-slate-900 text-base md:text-lg tracking-tight">Rekomendasi Wisata Kota Batu</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700 border border-sky-200">
+            Fuzzy Tsukamoto
+          </span>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Tab Menu Rapi & Ringkas -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="switchTab('tabRecommend')" id="btn-tabRecommend"
+                class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-ranking-star"></i> Rekomendasi &amp; Peta
+        </button>
+        <button onclick="switchTab('tabExplain')" id="btn-tabExplain"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-chart-line"></i> Grafik Fungsi Keanggotaan
+        </button>
+        <button onclick="switchTab('tabManual')" id="btn-tabManual"
+                class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-calculator"></i> Uji 27 Aturan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: REKOMENDASI WISATA & PETA INTERAKTIF                      -->
+    <!-- ================================================================ -->
+    <section id="tabRecommend" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- PANEL KIRI: FORM PENCARIAN WISATA (SIMPLE & BERSIH) -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-sky-600"></i> Cari Rekomendasi Wisata
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Isi kondisi liburan Anda, lalu klik tombol cari di bawah</p>
+          </div>
+
+          <!-- 1. Kondisi Cuaca -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+              1. Bagaimana Kondisi Cuaca Saat Ini?
+            </label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectWeather('Cerah', 1)" id="btnW-Cerah"
+                      class="weather-card py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white hover:border-sky-400 text-slate-700 text-xs font-bold transition flex flex-col items-center gap-1">
+                <i class="fa-solid fa-sun text-lg text-amber-500"></i>
+                <span>Cerah</span>
+              </button>
+              <button type="button" onclick="selectWeather('Gerimis', 7)" id="btnW-Gerimis"
+                      class="weather-card py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white hover:border-sky-400 text-slate-700 text-xs font-bold transition flex flex-col items-center gap-1">
+                <i class="fa-solid fa-cloud-rain text-lg text-sky-500"></i>
+                <span>Gerimis</span>
+              </button>
+              <button type="button" onclick="selectWeather('Hujan Deras', 16)" id="btnW-Hujan"
+                      class="weather-card py-2.5 px-2 rounded-xl border-2 border-slate-200 bg-white hover:border-sky-400 text-slate-700 text-xs font-bold transition flex flex-col items-center gap-1">
+                <i class="fa-solid fa-cloud-showers-heavy text-lg text-indigo-600"></i>
+                <span>Hujan Deras</span>
+              </button>
+            </div>
+            <input type="hidden" id="rainInput" value="" />
+          </div>
+
+          <!-- 2. Anggaran / Budget -->
+          <div>
+            <label for="budgetInput" class="block text-xs font-bold text-slate-700 mb-1">
+              2. Anggaran per Orang (Rp)
+            </label>
+            <input id="budgetInput" type="number" placeholder="Contoh: 150000"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-400" />
+            <div class="flex gap-1.5 mt-1.5">
+              <button type="button" onclick="setBudget(100000)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-600">Rp100rb</button>
+              <button type="button" onclick="setBudget(200000)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-600">Rp200rb</button>
+              <button type="button" onclick="setBudget(300000)" class="flex-1 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-slate-600">Rp300rb</button>
+            </div>
+          </div>
+
+          <!-- 3. Titik Berangkat & Kendaraan -->
+          <div>
+            <label for="originInput" class="block text-xs font-bold text-slate-700 mb-1">
+              3. Berangkat Dari Mana?
+            </label>
+            <select id="originInput"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="Hotel_Batu" selected>Pusat Hotel / Penginapan Kota Batu</option>
+              <option value="Alun_Alun_Batu">Alun-Alun Kota Batu</option>
+              <option value="Stasiun_Malang">Stasiun Kota Malang (Kotabaru)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="vehicleInput" class="block text-xs font-bold text-slate-700 mb-1">Kendaraan</label>
+              <select id="vehicleInput"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="mobil" selected>Mobil Pribadi</option>
+                <option value="motor">Sepeda Motor</option>
+              </select>
+            </div>
+            <div>
+              <label for="dayInput" class="block text-xs font-bold text-slate-700 mb-1">Hari Kunjungan</label>
+              <select id="dayInput"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+                <option value="weekday" selected>Weekday (Sen-Jum)</option>
+                <option value="weekend">Weekend / Libur</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tombol Utama Pencarian -->
+          <div class="pt-2">
+            <button type="button" onclick="handleSearch()"
+                    class="w-full py-3 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-extrabold text-sm transition shadow-md flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i> Tampilkan Rekomendasi
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PANEL KANAN: RINGKASAN, PETA & RANKING -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Prioritas #1 Terbaik</span>
+            <p id="kpiTopName" class="text-sm font-extrabold text-slate-900 mt-1 truncate">-</p>
+            <p id="kpiTopScore" class="text-xs font-mono font-bold text-emerald-600 mt-0.5">Skor Z: -</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Destinasi Layak (Z &ge; 50)</span>
+            <p id="kpiFeasibleCount" class="text-2xl font-extrabold text-sky-700 mt-0.5">- / 12</p>
+            <p class="text-[11px] text-slate-500">Memenuhi kelayakan cuaca &amp; biaya</p>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rata-Rata Skor Kelayakan</span>
+            <p id="kpiAvgScore" class="text-2xl font-extrabold text-indigo-700 font-mono mt-0.5">-</p>
+            <p id="kpiWeatherLabel" class="text-[11px] text-slate-500">Kondisi cuaca saat ini</p>
+          </div>
+        </div>
+
+        <!-- Peta Interaktif Kota Batu -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900">
+                <i class="fa-solid fa-map-location-dot text-sky-600 mr-1"></i>
+                Peta Sebaran Skor Kelayakan Wisata Kota Batu
+              </h3>
+              <p class="text-xs text-slate-500">Klik titik lokasi pada peta untuk melihat detail skor Fuzzy Tsukamoto</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Sangat Layak (&ge;70)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Cukup (50–69)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Kurang (&lt;50)</span>
+            </div>
+          </div>
+          <div id="map"></div>
+        </div>
+
+        <!-- Daftar Ranking Destinasi -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Hasil Perangkingan Fuzzy Tsukamoto</h3>
+              <p class="text-xs text-slate-500">Klik tombol <strong>Bedah Hitungan Fuzzy</strong> pada kartu untuk melihat grafik &amp; rumus langkah demi langkah</p>
+            </div>
+          </div>
+          <div id="rankingContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: GRAFIK FUNGSI KEANGGOTAAN & BEDAH HITUNGAN TSUKAMOTO      -->
+    <!-- ================================================================ -->
+    <section id="tabExplain" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600">Transparansi Penalaran AI (White-Box Reasoning)</span>
+          <h2 class="text-lg font-extrabold text-slate-900">Bedah Perhitungan Metode Fuzzy Tsukamoto Langkah demi Langkah</h2>
+          <p id="explainSubtitle" class="text-xs text-slate-500 mt-0.5">Menampilkan tahapan Fuzzifikasi, Inferensi MIN, dan Defuzzifikasi Rata-Rata Terbobot</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="explainSelect" class="text-xs font-bold text-slate-600 whitespace-nowrap">Pilih Destinasi:</label>
+          <select id="explainSelect" onchange="onSelectExplainDest()"
+                  class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-sky-500">
+          </select>
+        </div>
+      </div>
+
+      <!-- TAHAP 1: FUZZIFIKASI + 4 GRAFIK CHART.JS -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Tahap 1 — Fuzzifikasi &amp; Grafik Fungsi Keanggotaan (&mu;)</h3>
+            <p class="text-xs text-slate-500">Memetakan nilai tegas (<em>crisp input</em>) ke derajat keanggotaan himpunan fuzzy [0, 1]. Garis tegak hitam menunjukkan posisi nilai input saat ini.</p>
+          </div>
+        </div>
+
+        <div id="fuzzificationCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="text-xs font-bold text-slate-700 mb-2">Grafik &mu;(X<sub>1</sub>) — Gangguan Cuaca Efektif (0–20 mm/jam)</p>
+            <div class="relative h-56 w-full"><canvas id="chartCuaca"></canvas></div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="text-xs font-bold text-slate-700 mb-2">Grafik &mu;(X<sub>2</sub>) — Rasio Biaya terhadap Budget (0–100%)</p>
+            <div class="relative h-56 w-full"><canvas id="chartBiaya"></canvas></div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="text-xs font-bold text-slate-700 mb-2">Grafik &mu;(X<sub>3</sub>) — Jarak Tempuh Lokasi (0–25 km)</p>
+            <div class="relative h-56 w-full"><canvas id="chartJarak"></canvas></div>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60">
+            <p class="text-xs font-bold text-slate-700 mb-2">Grafik &mu;(Z) — Fungsi Output Monoton Tsukamoto (0–100)</p>
+            <div class="relative h-56 w-full"><canvas id="chartOutput"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAHAP 2: INFERENSI RULE AKTIF -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Tahap 2 — Inferensi Aturan Aktif (&alpha;-predikat &gt; 0) &amp; Invers Monoton z<sub>i</sub></h3>
+          <p class="text-xs text-slate-500">
+            Operator AND menggunakan fungsi <strong>MIN</strong>: <span class="font-mono">&alpha;<sub>i</sub> = min(&mu;<sub>Cuaca</sub>, &mu;<sub>Biaya</sub>, &mu;<sub>Jarak</sub>)</span>.
+            Nilai <span class="font-mono">z<sub>i</sub> = 40 + 60&alpha;<sub>i</sub></span> (Layak) atau <span class="font-mono">z<sub>i</sub> = 60 &minus; 60&alpha;<sub>i</sub></span> (Kurang Layak).
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="p-2.5 rounded-tl-lg">Rule</th>
+                <th class="p-2.5">Aturan IF - THEN</th>
+                <th class="p-2.5 font-mono">&mu;(X<sub>1</sub>)</th>
+                <th class="p-2.5 font-mono">&mu;(X<sub>2</sub>)</th>
+                <th class="p-2.5 font-mono">&mu;(X<sub>3</sub>)</th>
+                <th class="p-2.5 font-mono">&alpha;-predikat</th>
+                <th class="p-2.5 font-mono">Rumus &amp; Nilai z<sub>i</sub></th>
+                <th class="p-2.5 rounded-tr-lg font-mono">&alpha;<sub>i</sub> &times; z<sub>i</sub></th>
+              </tr>
+            </thead>
+            <tbody id="activeRulesBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAHAP 3: DEFUZZIFIKASI RATA-RATA TERBOBOT -->
+      <div class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white p-6 rounded-2xl shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">Tahap 3 — Defuzzifikasi Metode Rata-Rata Terbobot (Weighted Average)</span>
+            <h3 class="text-lg font-extrabold">Perhitungan Skor Akhir Kelayakan Kunjungan (Z)</h3>
+            <div id="defuzzFormulaBox" class="font-mono text-xs sm:text-sm bg-white/10 border border-white/15 rounded-xl p-4 leading-relaxed"></div>
+          </div>
+          <div class="md:col-span-4 text-center bg-white/10 border border-white/15 rounded-2xl p-5">
+            <p class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Skor Crisp Akhir (Z)</p>
+            <p id="defuzzFinalScore" class="text-4xl font-black font-mono text-sky-300 my-1">-</p>
+            <span id="defuzzFinalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: KALKULATOR UJI MANUAL & 27 BASIS ATURAN                   -->
+    <!-- ================================================================ -->
+    <section id="tabManual" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Kalkulator Simulasi Uji Manual (Verifikasi Kertas vs Sistem)</h2>
+            <p class="text-xs text-slate-500">Masukkan sembarang nilai crisp X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub> untuk menguji kecocokan rumus manual dengan sistem</p>
+          </div>
+          <button id="btnLoadFlyer" onclick="loadFlyerTestCase()"
+                  class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
+            <i class="fa-solid fa-flask mr-1"></i> Muat Contoh Uji Laporan/Flyer (X1=4, X2=35%, X3=6 &rarr; Z=64.17)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">X<sub>1</sub> Curah Hujan (0–20 mm)</label>
+            <input id="manX1" type="number" min="0" max="20" step="0.5" placeholder="Kosong (contoh: 4)"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">X<sub>2</sub> Rasio Biaya (0–100 %)</label>
+            <input id="manX2" type="number" min="0" max="100" step="1" placeholder="Kosong (contoh: 35)"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">X<sub>3</sub> Jarak Tempuh (0–25 km)</label>
+            <input id="manX3" type="number" min="0" max="25" step="0.5" placeholder="Kosong (contoh: 6)"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 placeholder:text-slate-400" />
+          </div>
+          <button onclick="runManualCalc(true)"
+                  class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-extrabold transition shadow-sm flex items-center justify-center gap-1.5 h-[42px]">
+            <i class="fa-solid fa-play"></i> Hitung Manual
+          </button>
+        </div>
+
+        <div id="manualQuickResult" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono"></div>
+      </div>
+
+      <!-- Tabel 27 Basis Aturan Lengkap -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Basis Pengetahuan Lengkap: 27 Aturan Fuzzy Tsukamoto (3 &times; 3 &times; 3)</h3>
+          <p class="text-xs text-slate-500">Representasi penalaran pakar untuk seluruh kombinasi kondisi cuaca efektif, beban biaya, dan jarak tempuh</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5">Kode</th>
+                <th class="p-2.5">IF Gangguan Cuaca (X<sub>1</sub>)</th>
+                <th class="p-2.5">AND Rasio Biaya (X<sub>2</sub>)</th>
+                <th class="p-2.5">AND Jarak Tempuh (X<sub>3</sub>)</th>
+                <th class="p-2.5">THEN Kelayakan (Output Monoton)</th>
+                <th class="p-2.5">Rumus Invers z<sub>i</sub></th>
+              </tr>
+            </thead>
+            <tbody id="allRulesTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-slate-400">
+      <span>Rekomendasi Wisata Kota Batu &bull; Logika Fuzzy Tsukamoto</span>
+      <span>Pariwisata Cerdas Kota Batu</span>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- ENGINE JAVASCRIPT MANDIRI (IDENTIK 100% DENGAN fuzzy_tsukamoto.py)  -->
+  <!-- =================================================================== -->
+  <script>
+    const INDOOR_WEATHER_FACTOR = 0.25;
+
+    const DESTINATIONS = [
+      { id: "Stasiun_Malang", nama: "Stasiun Kota Malang (Kotabaru)", kategori: "Transportasi / Hub", jam_buka: "00:00", jam_tutup: "24:00", durasi: 0, weekday: 0, weekend: 0, motor: 3000, mobil: 5000, lat: -7.9772, lng: 112.6375, indoor: false, hub: true, ket: "Titik kedatangan utama wisatawan dari luar kota" },
+      { id: "Hotel_Batu", nama: "Pusat Hotel & Penginapan Kota Batu", kategori: "Akomodasi", jam_buka: "00:00", jam_tutup: "24:00", durasi: 0, weekday: 0, weekend: 0, motor: 0, mobil: 0, lat: -7.8712, lng: 112.5269, indoor: true, hub: true, ket: "Area penginapan strategis di pusat kota Batu" },
+      { id: "Jatim_Park_2", nama: "Jatim Park 2 (Batu Secret Zoo & Eco Green Park)", kategori: "Taman Edukasi & Satwa", jam_buka: "08:30", jam_tutup: "16:30", durasi: 180, weekday: 110000, weekend: 140000, motor: 5000, mobil: 10000, lat: -7.8893, lng: 112.5290, indoor: false, hub: false, ket: "Pagi hari satwa sangat aktif sebelum jam makan siang" },
+      { id: "Museum_Angkut", nama: "Museum Angkut & Pasar Apung", kategori: "Museum Edukasi Khusus", jam_buka: "12:00", jam_tutup: "20:00", durasi: 150, weekday: 100000, weekend: 120000, motor: 5000, mobil: 10000, lat: -7.8789, lng: 112.5204, indoor: true, hub: false, ket: "Area indoor ber-AC sejuk, aman dari hujan deras maupun terik" },
+      { id: "Jatim_Park_3", nama: "Jatim Park 3 (Dino Park & Millennial Glow)", kategori: "Taman Hiburan & Sains", jam_buka: "11:00", jam_tutup: "21:00", durasi: 150, weekday: 100000, weekend: 125000, motor: 5000, mobil: 10000, lat: -7.8978, lng: 112.5539, indoor: true, hub: false, ket: "Sebagian besar wahana galeri & lampion terlindung indoor" },
+      { id: "Paralayang_Batu", nama: "Wisata Paralayang & Omah Kayu Gunung Banyak", kategori: "Wisata Alam & Panorama", jam_buka: "07:00", jam_tutup: "18:00", durasi: 90, weekday: 25000, weekend: 35000, motor: 5000, mobil: 10000, lat: -7.8596, lng: 112.4927, indoor: false, hub: false, ket: "Panorama perbukitan terbuka; sangat sensitif terhadap hujan & kabut" },
+      { id: "Coban_Rondo", nama: "Air Terjun Coban Rondo & Taman Labirin", kategori: "Wisata Alam & Hutan", jam_buka: "07:30", jam_tutup: "17:00", durasi: 120, weekday: 35000, weekend: 40000, motor: 5000, mobil: 10000, lat: -7.8845, lng: 112.4776, indoor: false, hub: false, ket: "Kesejukan hutan pinus, air terjun alami, dan wahana labirin hijau" },
+      { id: "San_Terra", nama: "Flora Wisata San Terra de Laponte", kategori: "Wisata Bunga & Budaya", jam_buka: "08:00", jam_tutup: "17:00", durasi: 120, weekday: 30000, weekend: 35000, motor: 5000, mobil: 10000, lat: -7.8488, lng: 112.4715, indoor: false, hub: false, ket: "Taman bunga tematik bergaya Korea & Belanda dengan spot foto outdoor" },
+      { id: "Selecta", nama: "Taman Rekreasi Selecta", kategori: "Wisata Alam & Legenda", jam_buka: "07:00", jam_tutup: "17:00", durasi: 120, weekday: 50000, weekend: 50000, motor: 5000, mobil: 10000, lat: -7.8188, lng: 112.5275, indoor: false, hub: false, ket: "Hamparan taman bunga pegunungan sejuk di ruang terbuka" },
+      { id: "Petik_Apel_Kusuma", nama: "Agrowisata Petik Apel Kusuma", kategori: "Agrowisata", jam_buka: "08:00", jam_tutup: "17:00", durasi: 90, weekday: 60000, weekend: 70000, motor: 5000, mobil: 10000, lat: -7.8783, lng: 112.5115, indoor: false, hub: false, ket: "Petik buah apel langsung di kebun terbuka Kota Batu" },
+      { id: "Coban_Rais", nama: "Coban Rais & Batu Flower Garden", kategori: "Wisata Alam & Gardu Pandang", jam_buka: "08:00", jam_tutup: "16:00", durasi: 120, weekday: 35000, weekend: 45000, motor: 5000, mobil: 10000, lat: -7.9042, lng: 112.5146, indoor: false, hub: false, ket: "Spot gardu pandang bukit bernuansa asri" },
+      { id: "BNS", nama: "Batu Night Spectacular (BNS)", kategori: "Wahana Rekreasi Malam", jam_buka: "15:00", jam_tutup: "23:00", durasi: 120, weekday: 40000, weekend: 50000, motor: 5000, mobil: 10000, lat: -7.8967, lng: 112.5348, indoor: false, hub: false, ket: "Buka sore hingga malam; taman lampion & wahana karnaval" },
+      { id: "Alun_Alun_Batu", nama: "Alun-Alun Kota Batu & Pos Ketan Legenda", kategori: "Wisata Publik & Kuliner", jam_buka: "00:00", jam_tutup: "24:00", durasi: 60, weekday: 0, weekend: 0, motor: 3000, mobil: 5000, lat: -7.8710, lng: 112.5273, indoor: false, hub: false, ket: "Ruang terbuka publik gratis 24 jam & kuliner khas ketan" },
+      { id: "Brawijaya_Oleh_Oleh", nama: "Pusat Oleh-Oleh Istana Brawijaya", kategori: "Pusat Belanja & Suvenir", jam_buka: "08:00", jam_tutup: "22:00", durasi: 45, weekday: 0, weekend: 0, motor: 3000, mobil: 5000, lat: -7.8872, lng: 112.5385, indoor: true, hub: false, ket: "Pusat suvenir dalam gedung tertutup, gratis tiket masuk" }
+    ];
+
+    const EDGES = [
+      ["Stasiun_Malang","Hotel_Batu",45,19.5], ["Stasiun_Malang","Jatim_Park_2",50,21.0],
+      ["Stasiun_Malang","Jatim_Park_3",40,17.5], ["Stasiun_Malang","Alun_Alun_Batu",45,19.0],
+      ["Stasiun_Malang","Museum_Angkut",50,20.8], ["Stasiun_Malang","Selecta",60,25.5],
+      ["Hotel_Batu","Jatim_Park_2",15,3.8], ["Hotel_Batu","Jatim_Park_3",18,4.5],
+      ["Hotel_Batu","Museum_Angkut",12,2.2], ["Hotel_Batu","Alun_Alun_Batu",8,1.2],
+      ["Hotel_Batu","BNS",16,4.2], ["Hotel_Batu","Selecta",25,7.8],
+      ["Hotel_Batu","Paralayang_Batu",30,9.5], ["Hotel_Batu","Coban_Rondo",28,11.0],
+      ["Hotel_Batu","San_Terra",32,12.5], ["Hotel_Batu","Petik_Apel_Kusuma",15,2.8],
+      ["Hotel_Batu","Coban_Rais",22,6.5], ["Hotel_Batu","Brawijaya_Oleh_Oleh",10,2.5],
+      ["Jatim_Park_2","Museum_Angkut",12,2.7], ["Jatim_Park_2","Jatim_Park_3",15,4.0],
+      ["Jatim_Park_2","BNS",8,1.8], ["Jatim_Park_2","Alun_Alun_Batu",14,3.2],
+      ["Jatim_Park_3","Museum_Angkut",20,5.2], ["Jatim_Park_3","Brawijaya_Oleh_Oleh",8,2.0],
+      ["Museum_Angkut","Alun_Alun_Batu",10,1.9], ["Museum_Angkut","Petik_Apel_Kusuma",12,2.1],
+      ["Museum_Angkut","Paralayang_Batu",25,8.0], ["Paralayang_Batu","Alun_Alun_Batu",22,8.2],
+      ["Coban_Rondo","San_Terra",18,5.5], ["Coban_Rondo","Paralayang_Batu",25,7.5],
+      ["San_Terra","Paralayang_Batu",20,6.0], ["Selecta","Paralayang_Batu",25,9.0],
+      ["Petik_Apel_Kusuma","Paralayang_Batu",20,7.2], ["Coban_Rais","BNS",14,4.1],
+      ["Alun_Alun_Batu","BNS",15,3.6], ["BNS","Brawijaya_Oleh_Oleh",10,2.2],
+      ["Brawijaya_Oleh_Oleh","Stasiun_Malang",42,18.0]
+    ];
+
+    function buildRules() {
+      const cuacaTerms = ["Cerah", "Gerimis", "Lebat"];
+      const biayaTerms = ["Hemat", "Sedang", "Mahal"];
+      const jarakTerms = ["Dekat", "Sedang", "Jauh"];
+      const list = [];
+      let idx = 1;
+      for (const c of cuacaTerms) {
+        for (const b of biayaTerms) {
+          for (const j of jarakTerms) {
+            let out = "Kurang_Layak";
+            if (c === "Cerah") {
+              if (b === "Hemat") out = "Layak";
+              else if (b === "Sedang") out = (j === "Dekat" || j === "Sedang") ? "Layak" : "Kurang_Layak";
+              else out = (j === "Dekat") ? "Layak" : "Kurang_Layak";
+            } else if (c === "Gerimis") {
+              if (b === "Hemat") out = (j === "Dekat" || j === "Sedang") ? "Layak" : "Kurang_Layak";
+              else if (b === "Sedang") out = (j === "Dekat") ? "Layak" : "Kurang_Layak";
+              else out = "Kurang_Layak";
+            }
+            list.push({ code: `R${idx++}`, cuaca: c, biaya: b, jarak: j, output: out });
+          }
+        }
+      }
+      return list;
+    }
+
+    const RULES = buildRules();
+
+    function fuzzifyCuaca(x) {
+      x = Math.max(0, Math.min(20, x));
+      const cerah = x <= 2 ? 1 : (x < 10 ? (10 - x) / 8 : 0);
+      const gerimis = (x <= 2 || x >= 18) ? 0 : (x <= 10 ? (x - 2) / 8 : (18 - x) / 8);
+      const lebat = x <= 10 ? 0 : (x < 18 ? (x - 10) / 8 : 1);
+      return { Cerah: cerah, Gerimis: gerimis, Lebat: lebat };
+    }
+
+    function fuzzifyBiaya(x) {
+      x = Math.max(0, Math.min(100, x));
+      const hemat = x <= 20 ? 1 : (x < 50 ? (50 - x) / 30 : 0);
+      const sedang = (x <= 20 || x >= 80) ? 0 : (x <= 50 ? (x - 20) / 30 : (80 - x) / 30);
+      const mahal = x <= 50 ? 0 : (x < 80 ? (x - 50) / 30 : 1);
+      return { Hemat: hemat, Sedang: sedang, Mahal: mahal };
+    }
+
+    function fuzzifyJarak(x) {
+      x = Math.max(0, Math.min(25, x));
+      const dekat = x <= 2 ? 1 : (x < 10 ? (10 - x) / 8 : 0);
+      const sedang = (x <= 2 || x >= 20) ? 0 : (x <= 10 ? (x - 2) / 8 : (20 - x) / 10);
+      const jauh = x <= 10 ? 0 : (x < 20 ? (x - 10) / 10 : 1);
+      return { Dekat: dekat, Sedang: sedang, Jauh: jauh };
+    }
+
+    function evaluateTsukamoto(x1, x2, x3) {
+      x1 = Math.max(0, Math.min(20, Number(x1)));
+      x2 = Math.max(0, Math.min(100, Number(x2)));
+      x3 = Math.max(0, Math.min(25, Number(x3)));
+
+      const mc = fuzzifyCuaca(x1);
+      const mb = fuzzifyBiaya(x2);
+      const mj = fuzzifyJarak(x3);
+
+      const activeRules = [];
+      let sumAlpha = 0;
+      let sumAlphaZ = 0;
+
+      for (const r of RULES) {
+        const u1 = mc[r.cuaca];
+        const u2 = mb[r.biaya];
+        const u3 = mj[r.jarak];
+        const alpha = Math.min(u1, u2, u3);
+        const z = r.output === "Layak" ? (40 + 60 * alpha) : (60 - 60 * alpha);
+        const az = alpha * z;
+        if (alpha > 0) {
+          activeRules.push({
+            ...r,
+            u1, u2, u3, alpha, z, az
+          });
+          sumAlpha += alpha;
+          sumAlphaZ += az;
+        }
+      }
+
+      const scoreZ = sumAlpha > 0 ? (sumAlphaZ / sumAlpha) : 50;
+      let kategori = "Kurang Direkomendasikan";
+      if (scoreZ >= 70) kategori = "Sangat Direkomendasikan";
+      else if (scoreZ >= 50) kategori = "Cukup Direkomendasikan";
+
+      return { x1, x2, x3, mc, mb, mj, activeRules, sumAlpha, sumAlphaZ, scoreZ, kategori };
+    }
+
+    function shortestDistances(origin) {
+      const adj = {};
+      for (const [u, v, t, d] of EDGES) {
+        if (!adj[u]) adj[u] = [];
+        if (!adj[v]) adj[v] = [];
+        adj[u].push({ to: v, d, t });
+        adj[v].push({ to: u, d, t });
+      }
+      const dist = { [origin]: { d: 0, t: 0 } };
+      const visited = new Set();
+      while (true) {
+        let bestNode = null;
+        let bestVal = Infinity;
+        for (const [node, val] of Object.entries(dist)) {
+          if (!visited.has(node) && val.d < bestVal) {
+            bestVal = val.d;
+            bestNode = node;
+          }
+        }
+        if (!bestNode) break;
+        visited.add(bestNode);
+        for (const edge of (adj[bestNode] || [])) {
+          const nd = Math.round((dist[bestNode].d + edge.d) * 100) / 100;
+          const nt = dist[bestNode].t + edge.t;
+          if (!dist[edge.to] || nd < dist[edge.to].d) {
+            dist[edge.to] = { d: nd, t: nt };
+          }
+        }
+      }
+      return dist;
+    }
+
+    function isOpenAt(openStr, closeStr, nowStr) {
+      const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+      const now = toMin(nowStr || "13:00");
+      return now >= toMin(openStr) && now <= toMin(closeStr);
+    }
+
+    const fmtRp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+
+    // STATE GLOBAL
+    let currentRecommendations = [];
+    let mapInstance = null;
+    let mapLayerGroup = null;
+    let charts = {};
+
+    function switchTab(tabId) {
+      for (const id of ["tabRecommend", "tabExplain", "tabManual"]) {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+        document.getElementById("btn-" + id).classList.toggle("active", id === tabId);
+      }
+      if (tabId === "tabRecommend" && mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 100);
+      }
+      if (tabId === "tabExplain") {
+        setTimeout(() => {
+          Object.values(charts).forEach(c => { if (c) c.resize(); });
+        }, 50);
+      }
+    }
+
+    function selectWeather(label, mm) {
+      document.getElementById("rainInput").value = mm;
+      document.querySelectorAll(".weather-card").forEach(c => {
+        c.classList.remove("border-sky-600", "bg-sky-50", "text-sky-900");
+        c.classList.add("border-slate-200", "bg-white", "text-slate-700");
+      });
+      const targetId = label === 'Cerah' ? 'btnW-Cerah' : (label === 'Gerimis' ? 'btnW-Gerimis' : 'btnW-Hujan');
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+        el.classList.add("border-sky-600", "bg-sky-50", "text-sky-900");
+      }
+    }
+
+    function setBudget(rp) {
+      document.getElementById("budgetInput").value = rp;
+    }
+
+    function handleSearch() {
+      const rainVal = document.getElementById("rainInput").value;
+      const budgetVal = document.getElementById("budgetInput").value;
+
+      if (rainVal === "") {
+        alert("Pilih salah satu kondisi cuaca terlebih dahulu (Cerah / Gerimis / Hujan Deras).");
+        return;
+      }
+      if (!budgetVal || parseInt(budgetVal, 10) <= 0) {
+        alert("Masukkan perkiraan anggaran per orang (misalnya: 150000).");
+        document.getElementById("budgetInput").focus();
+        return;
+      }
+
+      runRecommendation();
+    }
+
+    function runRecommendation() {
+      const rainRaw = document.getElementById("rainInput").value;
+      const budgetRaw = document.getElementById("budgetInput").value;
+
+      // Jika masih kosong di awal pembukaan web
+      if (rainRaw === "" || !budgetRaw) {
+        renderEmptyState();
+        return;
+      }
+
+      const rain = parseFloat(rainRaw);
+      const budget = Math.max(10000, parseInt(budgetRaw, 10));
+      const origin = document.getElementById("originInput").value;
+      const day = document.getElementById("dayInput").value;
+      const vehicle = document.getElementById("vehicleInput").value;
+      const timeNow = "13:00";
+
+      const distMap = shortestDistances(origin);
+      const list = [];
+
+      for (const d of DESTINATIONS) {
+        if (d.hub && d.id !== "Alun_Alun_Batu") continue;
+        const tiket = day === "weekend" ? d.weekend : d.weekday;
+        const parkir = vehicle === "motor" ? d.motor : d.mobil;
+        const totalBiaya = tiket + parkir;
+        const route = distMap[d.id] || { d: 10, t: 25 };
+        const openNow = isOpenAt(d.jam_buka, d.jam_tutup, timeNow);
+
+        const x1 = d.indoor ? (rain * INDOOR_WEATHER_FACTOR) : rain;
+        const x2 = Math.min(100, (totalBiaya / budget) * 100);
+        const x3 = route.d;
+        const fuzzy = evaluateTsukamoto(x1, x2, x3);
+
+        list.push({
+          ...d,
+          tiket, parkir, totalBiaya,
+          jarakKm: route.d,
+          waktuMenit: route.t,
+          openNow,
+          rainActual: rain,
+          fuzzy
+        });
+      }
+
+      list.sort((a, b) => (b.fuzzy.scoreZ - a.fuzzy.scoreZ) || (a.jarakKm - b.jarakKm));
+      currentRecommendations = list;
+
+      renderSummaryAndCards(origin, rain);
+      renderMapMarkers(origin);
+      populateExplainDropdown();
+    }
+
+    function renderEmptyState() {
+      document.getElementById("kpiTopName").textContent = "Belum Ada Pencarian";
+      document.getElementById("kpiTopScore").textContent = "Pilih cuaca & isi budget";
+      document.getElementById("kpiFeasibleCount").textContent = "- / 12";
+      document.getElementById("kpiAvgScore").textContent = "-";
+      document.getElementById("kpiWeatherLabel").textContent = "Menunggu input Anda";
+
+      document.getElementById("rankingContainer").innerHTML = `
+        <div class="py-12 px-4 text-center bg-slate-50/70 rounded-2xl border-2 border-dashed border-slate-200">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl mb-3 shadow-inner">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <h4 class="text-base font-extrabold text-slate-800">Mulai Pencarian Wisata Anda</h4>
+          <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1 leading-relaxed">
+            Pilih kondisi cuaca di panel kiri, tentukan anggaran Anda, lalu klik tombol <strong>Tampilkan Rekomendasi</strong> untuk melihat hasil analisis cerdas.
+          </p>
+        </div>
+      `;
+    }
+
+    function badgeStyle(score) {
+      if (score >= 70) return { bg: "bg-emerald-50 text-emerald-700 border-emerald-200", bar: "bg-emerald-500", hex: "#10b981" };
+      if (score >= 50) return { bg: "bg-amber-50 text-amber-700 border-amber-200", bar: "bg-amber-500", hex: "#f59e0b" };
+      return { bg: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-500", hex: "#f43f5e" };
+    }
+
+    function renderSummaryAndCards(origin, rain) {
+      const container = document.getElementById("rankingContainer");
+      if (currentRecommendations.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-sm text-slate-500">Tidak ada destinasi yang buka pada jam tersebut.</div>`;
+        return;
+      }
+
+      const top = currentRecommendations[0];
+      const feasibleCount = currentRecommendations.filter(r => r.fuzzy.scoreZ >= 50).length;
+      const avgScore = currentRecommendations.reduce((s, r) => s + r.fuzzy.scoreZ, 0) / currentRecommendations.length;
+
+      document.getElementById("kpiTopName").textContent = top.nama;
+      document.getElementById("kpiTopScore").textContent = `Skor Z: ${top.fuzzy.scoreZ.toFixed(2)} (${top.fuzzy.kategori})`;
+      document.getElementById("kpiFeasibleCount").textContent = `${feasibleCount} / ${currentRecommendations.length}`;
+      document.getElementById("kpiAvgScore").textContent = avgScore.toFixed(2);
+      document.getElementById("kpiWeatherLabel").textContent =
+        rain <= 2 ? "Kondisi Cerah Kondusif" : (rain <= 10 ? "Kondisi Berawan / Gerimis" : "Hujan Deras — Prioritaskan Indoor");
+
+      container.innerHTML = currentRecommendations.map((item, idx) => {
+        const st = badgeStyle(item.fuzzy.scoreZ);
+        const indoorBadge = item.indoor
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200"><i class="fa-solid fa-building-shield mr-1"></i>INDOOR</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200"><i class="fa-solid fa-tree mr-1"></i>OUTDOOR</span>`;
+        const openBadge = item.openNow
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700">Buka (${item.jam_buka}–${item.jam_tutup})</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-500">Tutup (${item.jam_buka}–${item.jam_tutup})</span>`;
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 hover:border-sky-300 transition bg-white shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-mono text-xs font-extrabold flex items-center justify-center">#${idx + 1}</span>
+                  <h4 class="text-sm font-extrabold text-slate-900">${item.nama}</h4>
+                  ${indoorBadge}
+                  ${openBadge}
+                </div>
+                <p class="text-xs text-slate-500">${item.ket}</p>
+                <div class="flex flex-wrap gap-3 pt-1 text-[11px] font-mono text-slate-600">
+                  <span><i class="fa-solid fa-cloud-rain text-sky-500 mr-1"></i>X1 Efektif: <strong>${item.fuzzy.x1.toFixed(2)} mm</strong></span>
+                  <span><i class="fa-solid fa-wallet text-emerald-600 mr-1"></i>Biaya: <strong>${fmtRp(item.totalBiaya)} (${item.fuzzy.x2.toFixed(1)}%)</strong></span>
+                  <span><i class="fa-solid fa-route text-indigo-500 mr-1"></i>Jarak: <strong>${item.jarakKm} km (${item.waktuMenit} mnt)</strong></span>
+                </div>
+              </div>
+
+              <div class="sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2 min-w-[170px]">
+                <div>
+                  <div class="text-2xl font-black font-mono text-slate-900">${item.fuzzy.scoreZ.toFixed(2)}</div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${st.bg}">
+                    ${item.fuzzy.kategori}
+                  </span>
+                </div>
+                <button onclick="inspectDestination('${item.id}')"
+                        class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-magnifying-glass-chart"></i> Bedah Hitungan Fuzzy
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-3">
+              <div class="h-full ${st.bar} transition-all duration-300" style="width: ${Math.max(3, item.fuzzy.scoreZ)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMapMarkers(originId) {
+      if (!mapLayerGroup) return;
+      mapLayerGroup.clearLayers();
+
+      const originObj = DESTINATIONS.find(d => d.id === originId);
+      if (originObj) {
+        L.circleMarker([originObj.lat, originObj.lng], {
+          radius: 9, fillColor: "#0f172a", color: "#ffffff", weight: 3, fillOpacity: 1
+        }).bindPopup(`<strong>Titik Awal:</strong><br>${originObj.nama}`).addTo(mapLayerGroup);
+      }
+
+      currentRecommendations.forEach((item, idx) => {
+        const st = badgeStyle(item.fuzzy.scoreZ);
+        const marker = L.circleMarker([item.lat, item.lng], {
+          radius: idx === 0 ? 10 : 7,
+          fillColor: st.hex,
+          color: "#ffffff",
+          weight: 2,
+          fillOpacity: 0.92
+        });
+        marker.bindPopup(`
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;min-width:190px">
+            <div style="font-size:11px;font-weight:800;color:#0284c7">Peringkat #${idx + 1} (${item.indoor ? 'Indoor' : 'Outdoor'})</div>
+            <div style="font-size:13px;font-weight:800;margin:2px 0">${item.nama}</div>
+            <div style="font-size:12px">Skor Fuzzy Z: <strong>${item.fuzzy.scoreZ.toFixed(2)}</strong></div>
+            <div style="font-size:11px;color:#475569">Biaya: ${fmtRp(item.totalBiaya)} &bull; Jarak: ${item.jarakKm} km</div>
+          </div>
+        `);
+        marker.addTo(mapLayerGroup);
+
+        if (idx === 0 && originObj) {
+          L.polyline([[originObj.lat, originObj.lng], [item.lat, item.lng]], {
+            color: "#0284c7", weight: 3, dashArray: "6, 6"
+          }).addTo(mapLayerGroup);
+        }
+      });
+    }
+
+    function populateExplainDropdown() {
+      const sel = document.getElementById("explainSelect");
+      const prev = sel.value;
+      sel.innerHTML = currentRecommendations.map((r, i) =>
+        `<option value="${r.id}">#${i + 1} — ${r.nama} (Z = ${r.fuzzy.scoreZ.toFixed(2)})</option>`
+      ).join("");
+      if (prev && currentRecommendations.some(r => r.id === prev)) {
+        sel.value = prev;
+      }
+      if (currentRecommendations.length > 0) {
+        const chosen = currentRecommendations.find(r => r.id === sel.value) || currentRecommendations[0];
+        renderExplanation(chosen.nama, chosen.fuzzy);
+      }
+    }
+
+    function onSelectExplainDest() {
+      const id = document.getElementById("explainSelect").value;
+      const found = currentRecommendations.find(r => r.id === id);
+      if (found) renderExplanation(found.nama, found.fuzzy);
+    }
+
+    function inspectDestination(destId) {
+      document.getElementById("explainSelect").value = destId;
+      onSelectExplainDest();
+      switchTab("tabExplain");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =====================================================================
+    // VISUALISASI STEP-BY-STEP & CHART.JS
+    // =====================================================================
+    const verticalLinePlugin = {
+      id: "verticalMarker",
+      afterDraw(chart, args, opts) {
+        if (opts.xValue === undefined || opts.xValue === null) return;
+        const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+        const xPix = x.getPixelForValue(opts.xValue);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#0f172a";
+        ctx.moveTo(xPix, top);
+        ctx.lineTo(xPix, bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 10px JetBrains Mono";
+        ctx.fillText(opts.label || `x=${opts.xValue}`, Math.min(xPix + 4, chart.width - 70), top + 12);
+        ctx.restore();
+      }
+    };
+    Chart.register(verticalLinePlugin);
+
+    function drawMembershipChart(canvasId, datasets, xMax, xVal, markerLabel) {
+      if (charts[canvasId]) charts[canvasId].destroy();
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      charts[canvasId] = new Chart(ctx, {
+        type: "line",
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 250 },
+          parsing: false,
+          scales: {
+            x: { type: "linear", min: 0, max: xMax, ticks: { font: { size: 10 } } },
+            y: { min: 0, max: 1.05, ticks: { stepSize: 0.25, font: { size: 10 } } }
+          },
+          plugins: {
+            legend: { labels: { boxWidth: 12, font: { size: 10, weight: "bold" } } },
+            verticalMarker: { xValue: xVal, label: markerLabel }
+          }
+        }
+      });
+    }
+
+    function renderExplanation(titleLabel, fz) {
+      document.getElementById("explainSubtitle").innerHTML =
+        `Studi Kasus Aktif: <strong>${titleLabel}</strong> &bull; Crisp Input: <span class="font-mono">X1=${fz.x1.toFixed(2)} mm/jam, X2=${fz.x2.toFixed(2)}%, X3=${fz.x3.toFixed(2)} km</span>`;
+
+      // Cards Fuzzifikasi
+      document.getElementById("fuzzificationCards").innerHTML = `
+        <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+          <div class="flex justify-between text-xs font-extrabold text-sky-900">
+            <span>X<sub>1</sub> Gangguan Cuaca</span>
+            <span class="font-mono">${fz.x1.toFixed(2)} mm/jam</span>
+          </div>
+          <div class="text-xs font-mono space-y-0.5 text-slate-700">
+            <div>&mu;<sub>Cerah</sub> = <strong>${fz.mc.Cerah.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Gerimis</sub> = <strong>${fz.mc.Gerimis.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Lebat</sub> = <strong>${fz.mc.Lebat.toFixed(4)}</strong></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <div class="flex justify-between text-xs font-extrabold text-emerald-900">
+            <span>X<sub>2</sub> Rasio Biaya</span>
+            <span class="font-mono">${fz.x2.toFixed(2)} %</span>
+          </div>
+          <div class="text-xs font-mono space-y-0.5 text-slate-700">
+            <div>&mu;<sub>Hemat</sub> = <strong>${fz.mb.Hemat.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Sedang</sub> = <strong>${fz.mb.Sedang.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Mahal</sub> = <strong>${fz.mb.Mahal.toFixed(4)}</strong></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+          <div class="flex justify-between text-xs font-extrabold text-indigo-900">
+            <span>X<sub>3</sub> Jarak Tempuh</span>
+            <span class="font-mono">${fz.x3.toFixed(2)} km</span>
+          </div>
+          <div class="text-xs font-mono space-y-0.5 text-slate-700">
+            <div>&mu;<sub>Dekat</sub> = <strong>${fz.mj.Dekat.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Sedang</sub> = <strong>${fz.mj.Sedang.toFixed(4)}</strong></div>
+            <div>&mu;<sub>Jauh</sub> = <strong>${fz.mj.Jauh.toFixed(4)}</strong></div>
+          </div>
+        </div>
+      `;
+
+      // Draw 4 Charts
+      drawMembershipChart("chartCuaca", [
+        { label: "Cerah", data: [{x:0,y:1},{x:2,y:1},{x:10,y:0},{x:20,y:0}], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Gerimis", data: [{x:0,y:0},{x:2,y:0},{x:10,y:1},{x:18,y:0},{x:20,y:0}], borderColor: "#f59e0b", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Lebat", data: [{x:0,y:0},{x:10,y:0},{x:18,y:1},{x:20,y:1}], borderColor: "#f43f5e", borderWidth: 2.5, pointRadius: 2 }
+      ], 20, fz.x1, `X1=${fz.x1.toFixed(1)}`);
+
+      drawMembershipChart("chartBiaya", [
+        { label: "Hemat", data: [{x:0,y:1},{x:20,y:1},{x:50,y:0},{x:100,y:0}], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Sedang", data: [{x:0,y:0},{x:20,y:0},{x:50,y:1},{x:80,y:0},{x:100,y:0}], borderColor: "#0284c7", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Mahal", data: [{x:0,y:0},{x:50,y:0},{x:80,y:1},{x:100,y:1}], borderColor: "#f43f5e", borderWidth: 2.5, pointRadius: 2 }
+      ], 100, fz.x2, `X2=${fz.x2.toFixed(1)}%`);
+
+      drawMembershipChart("chartJarak", [
+        { label: "Dekat", data: [{x:0,y:1},{x:2,y:1},{x:10,y:0},{x:25,y:0}], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Sedang", data: [{x:0,y:0},{x:2,y:0},{x:10,y:1},{x:20,y:0},{x:25,y:0}], borderColor: "#6366f1", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Jauh", data: [{x:0,y:0},{x:10,y:0},{x:20,y:1},{x:25,y:1}], borderColor: "#f43f5e", borderWidth: 2.5, pointRadius: 2 }
+      ], 25, fz.x3, `X3=${fz.x3.toFixed(1)}km`);
+
+      drawMembershipChart("chartOutput", [
+        { label: "Kurang Layak (Turun)", data: [{x:0,y:1},{x:60,y:0},{x:100,y:0}], borderColor: "#f43f5e", borderWidth: 2.5, pointRadius: 2 },
+        { label: "Layak (Naik)", data: [{x:0,y:0},{x:40,y:0},{x:100,y:1}], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 2 }
+      ], 100, fz.scoreZ, `Z=${fz.scoreZ.toFixed(2)}`);
+
+      // Active Rules Table
+      document.getElementById("activeRulesBody").innerHTML = fz.activeRules.map(r => {
+        const formulaStr = r.output === "Layak"
+          ? `40 + 60(${r.alpha.toFixed(3)}) = <strong>${r.z.toFixed(2)}</strong>`
+          : `60 - 60(${r.alpha.toFixed(3)}) = <strong>${r.z.toFixed(2)}</strong>`;
+        const outBadge = r.output === "Layak"
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">Layak</span>`
+          : `<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">Kurang Layak</span>`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-mono font-bold text-slate-900">[${r.code}]</td>
+            <td class="p-2.5">IF Cuaca <b>${r.cuaca}</b> &and; Biaya <b>${r.biaya}</b> &and; Jarak <b>${r.jarak}</b> &rarr; ${outBadge}</td>
+            <td class="p-2.5 font-mono">${r.u1.toFixed(4)}</td>
+            <td class="p-2.5 font-mono">${r.u2.toFixed(4)}</td>
+            <td class="p-2.5 font-mono">${r.u3.toFixed(4)}</td>
+            <td class="p-2.5 font-mono font-bold text-sky-700">${r.alpha.toFixed(4)}</td>
+            <td class="p-2.5 font-mono">${formulaStr}</td>
+            <td class="p-2.5 font-mono font-bold text-indigo-700">${r.az.toFixed(4)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Defuzzification Box
+      const termsTop = fz.activeRules.map(r => `(${r.alpha.toFixed(2)} &times; ${r.z.toFixed(2)})`).join(" + ");
+      const termsBot = fz.activeRules.map(r => r.alpha.toFixed(2)).join(" + ");
+      document.getElementById("defuzzFormulaBox").innerHTML = `
+        <div>&Sigma;(&alpha;<sub>i</sub> &times; z<sub>i</sub>) = ${termsTop} = <strong>${fz.sumAlphaZ.toFixed(4)}</strong></div>
+        <div class="mt-1">&Sigma;&alpha;<sub>i</sub> = ${termsBot} = <strong>${fz.sumAlpha.toFixed(4)}</strong></div>
+        <div class="mt-2 pt-2 border-t border-white/20 text-sky-300 font-bold">
+          Z = &Sigma;(&alpha;<sub>i</sub> &times; z<sub>i</sub>) / &Sigma;&alpha;<sub>i</sub> = ${fz.sumAlphaZ.toFixed(4)} / ${fz.sumAlpha.toFixed(4)} = ${fz.scoreZ.toFixed(2)}
+        </div>
+      `;
+      document.getElementById("defuzzFinalScore").textContent = fz.scoreZ.toFixed(2);
+      document.getElementById("defuzzFinalBadge").textContent = fz.kategori;
+    }
+
+    // =====================================================================
+    // TAB 3: KALKULATOR UJI MANUAL & 27 RULE TABLE
+    // =====================================================================
+    function loadFlyerTestCase() {
+      document.getElementById("manX1").value = 4.0;
+      document.getElementById("manX2").value = 35.0;
+      document.getElementById("manX3").value = 6.0;
+      runManualCalc(false);
+
+      // Berikan notifikasi visual jelas bahwa nilai berhasil dimuat
+      const btn = document.getElementById("btnLoadFlyer");
+      if (btn) {
+        const origText = btn.innerHTML;
+        btn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Berhasil Dimuat! (X1=4, X2=35%, X3=6)`;
+        btn.classList.remove("bg-sky-600", "hover:bg-sky-700");
+        btn.classList.add("bg-emerald-600");
+        setTimeout(() => {
+          btn.innerHTML = origText;
+          btn.classList.remove("bg-emerald-600");
+          btn.classList.add("bg-sky-600", "hover:bg-sky-700");
+        }, 1800);
+      }
+    }
+
+    function runManualCalc(jumpToChart) {
+      const v1 = document.getElementById("manX1").value;
+      const v2 = document.getElementById("manX2").value;
+      const v3 = document.getElementById("manX3").value;
+
+      if (v1 === "" || v2 === "" || v3 === "") {
+        document.getElementById("manualQuickResult").innerHTML = `
+          <div class="text-slate-500 py-1 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-sky-600"></i>
+            <span>Masukkan nilai X1, X2, dan X3 di atas (atau klik tombol <strong>Muat Contoh Uji</strong>) lalu klik <strong>Hitung Manual</strong>.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const x1 = parseFloat(v1);
+      const x2 = parseFloat(v2);
+      const x3 = parseFloat(v3);
+      const fz = evaluateTsukamoto(x1, x2, x3);
+
+      document.getElementById("manualQuickResult").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong>Hasil Simulasi:</strong> Aktif <strong>${fz.activeRules.length} aturan</strong> &bull;
+            &Sigma;(&alpha;<sub>i</sub>&middot;z<sub>i</sub>) = <strong>${fz.sumAlphaZ.toFixed(4)}</strong> &bull;
+            &Sigma;&alpha;<sub>i</sub> = <strong>${fz.sumAlpha.toFixed(4)}</strong>
+          </div>
+          <div class="text-sm font-extrabold text-sky-700">
+            Skor Z = ${fz.scoreZ.toFixed(2)} (${fz.kategori})
+          </div>
+        </div>
+      `;
+
+      renderExplanation("Simulasi Uji Manual Kertas", fz);
+      if (jumpToChart) {
+        switchTab("tabExplain");
+      }
+    }
+
+    function renderAllRulesTable() {
+      document.getElementById("allRulesTableBody").innerHTML = RULES.map(r => {
+        const badge = r.output === "Layak"
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">Layak (Monoton Naik)</span>`
+          : `<span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">Kurang Layak (Monoton Turun)</span>`;
+        const inv = r.output === "Layak" ? "z = 40 + 60&alpha;" : "z = 60 &minus; 60&alpha;";
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-mono font-bold text-slate-900">[${r.code}]</td>
+            <td class="p-2.5">${r.cuaca}</td>
+            <td class="p-2.5">${r.biaya}</td>
+            <td class="p-2.5">${r.jarak}</td>
+            <td class="p-2.5">${badge}</td>
+            <td class="p-2.5 font-mono text-slate-600">${inv}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function initMap() {
+      mapInstance = L.map("map").setView([-7.875, 112.520], 12);
+      // Esri ArcGIS World Street Map (resmi, jernih, bebas blokir 403 protokol file:///)
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18,
+        attribution: "Esri, HERE, Garmin, USGS"
+      }).addTo(mapInstance);
+      mapLayerGroup = L.layerGroup().addTo(mapInstance);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initMap();
+      renderAllRulesTable();
+      renderEmptyState();
+    });
+  </script>
+</body>
+</html>
