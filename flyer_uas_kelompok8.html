@@ -16,10 +16,11 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 12px;
+      padding: 20px 12px;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
+
     /* LEMBAR A4 1 HALAMAN PRESISI */
     .a4-page {
       width: 210mm;
@@ -32,30 +33,30 @@
       overflow: hidden;
     }
 
-    /* HEADER JUDUL (PALET HIJAU HUTAN KOTA BATU + AKSEN EMAS HANGAT) */
+    /* HEADER JUDUL */
     .hero {
       background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 62%, #40916c 100%);
       color: #ffffff;
-      padding: 13px 20px 12px;
+      padding: 16px 22px 14px;
       border-bottom: 4px solid #d97706;
     }
     .hero-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9.8px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.85px;
       color: #fde68a;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .hero h1 {
-      font-size: 16.8px;
-      line-height: 1.25;
+      font-size: 17.2px;
+      line-height: 1.3;
       font-weight: 800;
       letter-spacing: -0.2px;
-      margin-bottom: 7px;
+      margin-bottom: 9px;
     }
     .hero-meta {
       display: flex;
@@ -64,28 +65,29 @@
       background: rgba(28, 25, 23, 0.28);
       border: 1px solid rgba(253, 230, 138, 0.35);
       border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 10.5px;
+      padding: 7px 12px;
+      font-size: 10.8px;
     }
     .hero-meta strong { color: #fef3c7; }
 
-    /* BODY GRID */
+    /* BODY GRID DENGAN RUANG NAPAS LEGA */
     .content {
-      padding: 10px 17px 8px;
+      padding: 13px 20px 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 11px;
     }
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 12px;
     }
     .card {
       border: 1.5px solid #e7e5e4;
       border-radius: 10px;
-      padding: 8px 11px;
+      padding: 10px 13px;
       background: #ffffff;
     }
     .card-accent-crimson { border-left: 4px solid #b91c1c; background: #fffafa; }
@@ -96,78 +98,78 @@
     .sec-title {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+      gap: 7px;
+      font-size: 11.8px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.45px;
       color: #1c1917;
-      margin-bottom: 4.5px;
+      margin-bottom: 6px;
     }
     .badge-num {
       background: #1b4332;
       color: #fef3c7;
       font-size: 10px;
       font-weight: 800;
-      padding: 1.5px 6.5px;
+      padding: 2px 7px;
       border-radius: 5px;
     }
     .card p, .card li {
-      font-size: 10.3px;
-      line-height: 1.38;
+      font-size: 10.4px;
+      line-height: 1.45;
       color: #292524;
     }
-    .card ul { padding-left: 15px; }
-    .card li { margin-bottom: 2.5px; }
+    .card ul { padding-left: 16px; }
+    .card li { margin-bottom: 3.5px; }
 
     /* ALUR DESAIN */
     .flow-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 9px;
     }
     .flow-step {
       background: #faf7f2;
       border: 1px solid #d6d3d1;
-      border-radius: 7px;
-      padding: 5px 6px;
+      border-radius: 8px;
+      padding: 7px 8px;
       text-align: center;
     }
     .flow-step .st-head {
-      font-size: 9.5px;
+      font-size: 9.8px;
       font-weight: 800;
       color: #9a3412;
       text-transform: uppercase;
     }
     .flow-step .st-desc {
-      font-size: 9.1px;
+      font-size: 9.3px;
       color: #292524;
-      margin-top: 2px;
-      line-height: 1.28;
+      margin-top: 3px;
+      line-height: 1.32;
     }
 
     /* 4 SVG CHARTS GRID */
     .mf-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
+      gap: 8px;
     }
     .mf-box {
       border: 1px solid #e7e5e4;
-      border-radius: 7px;
-      padding: 4px 5px;
+      border-radius: 8px;
+      padding: 6px 7px;
       background: #fafaf9;
       text-align: center;
     }
     .mf-title {
-      font-size: 9px;
+      font-size: 9.4px;
       font-weight: 800;
       color: #1c1917;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .mf-sub {
-      font-size: 8.2px;
+      font-size: 8.5px;
       color: #57534e;
       font-family: 'JetBrains Mono', monospace;
     }
@@ -176,32 +178,32 @@
     .result-grid {
       display: grid;
       grid-template-columns: 1.34fr 0.66fr;
-      gap: 9px;
-      margin-top: 3px;
+      gap: 11px;
+      margin-top: 4px;
     }
     table.res-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 9.4px;
+      font-size: 9.6px;
     }
     table.res-table th {
       background: #1c1917;
       color: #fef3c7;
-      padding: 4.5px 5px;
+      padding: 5.5px 6px;
       text-align: left;
       font-weight: 700;
     }
     table.res-table td {
-      padding: 3.8px 5px;
+      padding: 4.8px 6px;
       border-bottom: 1px solid #e7e5e4;
       color: #1c1917;
     }
     table.res-table tr:nth-child(even) td { background: #fafaf9; }
     .pill {
       display: inline-block;
-      padding: 1px 5px;
+      padding: 1.5px 6px;
       border-radius: 4px;
-      font-size: 8.3px;
+      font-size: 8.5px;
       font-weight: 700;
     }
     .pill-in { background: #fef3c7; color: #92400e; }
@@ -214,37 +216,76 @@
       background: #1c1917;
       color: #f5f5f4;
       border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 9.2px;
-      line-height: 1.38;
+      padding: 9px 11px;
+      font-size: 9.4px;
+      line-height: 1.44;
       border-top: 3px solid #d97706;
     }
     .verify-box .v-head {
       color: #fbbf24;
       font-weight: 800;
-      font-size: 9.5px;
+      font-size: 9.8px;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     .analysis-note {
-      margin-top: 6px;
-      padding: 6px 8px;
+      margin-top: 8px;
+      padding: 7px 10px;
       background: #faf7f2;
       border: 1px solid #e7e5e4;
       border-radius: 7px;
-      font-size: 9.8px;
-      line-height: 1.36;
+      font-size: 10px;
+      line-height: 1.42;
       color: #1c1917;
+    }
+
+    /* KARTU LINK APP & REPO DI BAWAH KESIMPULAN */
+    .links-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .link-card {
+      background: #faf7f2;
+      border: 1.5px solid #d6d3d1;
+      border-left: 4px solid #b45309;
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .link-card.app-card {
+      border-left-color: #15803d;
+      background: #f2fbf5;
+    }
+    .link-label {
+      font-size: 9.2px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #57534e;
+    }
+    .link-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.2px;
+      font-weight: 700;
+      color: #1b4332;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .link-card:not(.app-card) .link-url {
+      color: #9a3412;
     }
 
     /* FOOTER */
     .footer {
       background: #1c1917;
       color: #d6d3d1;
-      padding: 6.5px 20px;
-      font-size: 9px;
+      padding: 8px 20px;
+      font-size: 9.2px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -254,7 +295,6 @@
     @media print {
       @page { size: A4 portrait; margin: 0; }
       body { background: #ffffff; padding: 0; }
-      .toolbar { display: none !important; }
       .a4-page { box-shadow: none; width: 210mm; height: 297mm; }
     }
   </style>
@@ -332,12 +372,11 @@
           </div>
         </div>
 
-        <!-- 4 Grafik Vektor Fungsi Keanggotaan (Bebas Warna Biru) -->
+        <!-- 4 Grafik Vektor Fungsi Keanggotaan -->
         <div class="mf-grid">
-          <!-- X1 Cuaca -->
           <div class="mf-box">
             <div class="mf-title">X<sub>1</sub> Cuaca (0–20 mm)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="55">
+            <svg viewBox="0 0 180 72" width="100%" height="62">
               <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
               <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
               <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 33,12 94,56"/>
@@ -354,10 +393,9 @@
             <div class="mf-sub">[0, 2, 10, 18, 20]</div>
           </div>
 
-          <!-- X2 Biaya -->
           <div class="mf-box">
             <div class="mf-title">X<sub>2</sub> Biaya / Budget (%)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="55">
+            <svg viewBox="0 0 180 72" width="100%" height="62">
               <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
               <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
               <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 48,12 94,56"/>
@@ -374,10 +412,9 @@
             <div class="mf-sub">[0, 20, 50, 80, 100%]</div>
           </div>
 
-          <!-- X3 Jarak -->
           <div class="mf-box">
             <div class="mf-title">X<sub>3</sub> Jarak (0–25 km)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="55">
+            <svg viewBox="0 0 180 72" width="100%" height="62">
               <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
               <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
               <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="18,12 31,12 80,56"/>
@@ -394,10 +431,9 @@
             <div class="mf-sub">[0, 2, 10, 20, 25 km]</div>
           </div>
 
-          <!-- Z Output Monoton -->
           <div class="mf-box">
             <div class="mf-title">Output Z (0–100)</div>
-            <svg viewBox="0 0 180 72" width="100%" height="55">
+            <svg viewBox="0 0 180 72" width="100%" height="62">
               <line x1="18" y1="56" x2="170" y2="56" stroke="#78716c" stroke-width="1"/>
               <line x1="18" y1="10" x2="18" y2="56" stroke="#78716c" stroke-width="1"/>
               <polyline fill="none" stroke="#b91c1c" stroke-width="2.2" points="18,12 109,56 170,56"/>
@@ -421,7 +457,6 @@
         </div>
 
         <div class="result-grid">
-          <!-- Tabel Perbandingan Skenario -->
           <div>
             <table class="res-table">
               <thead>
@@ -480,7 +515,6 @@
             </table>
           </div>
 
-          <!-- Kotak Verifikasi Hitung Manual -->
           <div class="verify-box">
             <div class="v-head">Verifikasi Hitung Manual vs Sistem</div>
             <div>Kasus Uji: <span class="mono">X<sub>1</sub>=4 mm, X<sub>2</sub>=35%, X<sub>3</sub>=6 km</span></div>
@@ -489,7 +523,7 @@
             <div>&bull; <span class="mono">&mu;<sub>Dekat</sub>=0,50; &mu;<sub>Sedang</sub>=0,50</span></div>
             <div style="margin-top:2px">&bull; Aktif <strong>8 Rule</strong> (<span class="mono">R1,R2,R4,R5,R10,R11,R13,R14</span>)</div>
             <div class="mono">&bull; &Sigma;(&alpha;<sub>i</sub>&middot;z<sub>i</sub>) = 192,50 | &Sigma;&alpha;<sub>i</sub> = 3,00</div>
-            <div class="mono" style="color:#86efac;font-weight:700;margin-top:2px">
+            <div class="mono" style="color:#86efac;font-weight:700;margin-top:3px">
               Z = 192,50 / 3,00 = 64,17 (Akurat 100%)
             </div>
             <div style="color:#fde68a;margin-top:2px">Selisih Manual vs Program: <strong>0,00</strong> (7/7 Test OK)</div>
@@ -510,11 +544,27 @@
           Aplikasi berbasis <strong>Metode Fuzzy Tsukamoto</strong> berhasil menyelesaikan ketidakpastian pemilihan wisata Kota Batu secara objektif dan <em>real-time</em>. Melalui 3 variabel input, 27 aturan <em>IF-THEN</em>, dan defuzzifikasi rata-rata terbobot pada 12 destinasi, sistem mampu mengalihkan prioritas rekomendasi <em>outdoor</em> ke <em>indoor</em> saat hujan deras serta mencapai akurasi perhitungan matematis <strong>100% (error 0,00)</strong> terhadap hitung manual.
         </p>
       </section>
+
+      <!-- BARIS 5: AKSES APLIKASI ONLINE & REPOSITORI GITHUB -->
+      <div class="links-row">
+        <div class="link-card app-card">
+          <span class="link-label">Akses Aplikasi Web Online (Live Demo)</span>
+          <a class="link-url" href="https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html" target="_blank">
+            https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html
+          </a>
+        </div>
+        <div class="link-card">
+          <span class="link-label">Repositori Source Code (GitHub)</span>
+          <a class="link-url" href="https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu" target="_blank">
+            https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu
+          </a>
+        </div>
+      </div>
     </div>
 
     <footer class="footer">
-      <span><strong>Artikel:</strong> Jurnal SCRIPT (DOI: 10.34151/script.v11i1.4765) &bull; <strong>Data:</strong> BMKG, OSM, JTP &amp; Selecta</span>
-      <span><strong>App:</strong> <a href="https://mutiiptr.github.io/Fuzzy-Tsukamoto-Wisata-Kota-Batu/fuzzy_wisata_gui.html" style="color:#86efac;text-decoration:none;">mutiiptr.github.io/.../fuzzy_wisata_gui.html</a> &bull; <strong>Repo:</strong> <a href="https://github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu" style="color:#fde68a;text-decoration:none;">github.com/mutiiptr/Fuzzy-Tsukamoto-Wisata-Kota-Batu</a></span>
+      <span><strong>Artikel Acuan:</strong> Jurnal SCRIPT AKPRIND (DOI: 10.34151/script.v11i1.4765) &bull; <strong>Sumber Data:</strong> BMKG, Google Maps/OSM, JTP Group &amp; Selecta</span>
+      <span>UAS AI &bull; Kelompok 8</span>
     </footer>
   </article>
 
