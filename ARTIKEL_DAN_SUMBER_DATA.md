@@ -20,8 +20,8 @@ Sesuai instruksi dosen: *"Jika pembuatan aplikasi menggunakan artikel, maka sert
 
 2. **Artikel Acuan Wilayah & Prediksi Cuaca Kota Batu:**
    - **Judul:** *Pemodelan Fuzzy Inference System Tsukamoto Untuk Prediksi Curah Hujan Studi Kasus Kota Batu*
-   - **Penulis:** Sri Wahyuni, Nurissaidah Ulinnuha, Nur Ahda
-   - **Publikasi:** *Jurnal Matematika & Sains Islam*, UIN Walisongo Semarang.
+   - **Penulis:** I. Wahyuni & F. Ahda (2018)
+   - **Publikasi:** *Jurnal Ilmiah Teknologi Informasi Asia (JITIKA)*, Institut Teknologi dan Bisnis Asia Malang.
    - **Relevansi Acuan:** Memvalidasi karakteristik fluktuasi curah hujan dan mikroklimat pegunungan Kota Batu serta penerapan model inferensi Tsukamoto dalam domain meteorologi lokal.
 
 ---

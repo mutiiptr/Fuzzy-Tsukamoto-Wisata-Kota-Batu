@@ -33,7 +33,7 @@ Sesuai instruksi UAS (*"Jika pembuatan aplikasi menggunakan artikel, maka sertak
 1. **Artikel Utama (SPK Wisata Fuzzy Tsukamoto):**
    - Putri, O. R., Hamzah, A., & Fatkhiyah, E. (2023). *Sistem Pendukung Keputusan Pemilihan Objek Wisata Alam Di Daerah Istimewa Yogyakarta Dengan Metode Fuzzy Tsukamoto*. **Jurnal SCRIPT**, 11(1). DOI: [10.34151/script.v11i1.4765](https://doi.org/10.34151/script.v11i1.4765).
 2. **Artikel Prediksi Cuaca Kota Batu:**
-   - Wahyuni, S., Ulinnuha, N., & Ahda, N. (2018). *Pemodelan Fuzzy Inference System Tsukamoto Untuk Prediksi Curah Hujan Studi Kasus Kota Batu*. Jurnal Matematika & Sains Islam.
+   - Wahyuni, I., & Ahda, F. (2018). *Pemodelan Fuzzy Inference System Tsukamoto Untuk Prediksi Curah Hujan Studi Kasus Kota Batu*. Jurnal Ilmiah Teknologi Informasi Asia (JITIKA).
 
 ### 🌐 Sumber Data Sekunder Terverifikasi:
 - **Parameter Curah Hujan (0–20 mm/jam):** Standar Klasifikasi Intensitas Hujan per Jam Badan Meteorologi, Klimatologi, dan Geofisika (**BMKG**).
